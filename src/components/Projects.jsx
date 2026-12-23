@@ -209,6 +209,105 @@ export default function Projects() {
               </span>
             </div>
 
+            <div
+              className="works-mobile-edge"
+              role="img"
+              aria-label="Browser connects via Request to Cloudflare Edge Worker and via Low Latency to Sessions. Zero server overhead on Cloudflare Workers."
+            >
+              <svg viewBox="0 0 350 96" className="works-mobile-edge__svg" aria-hidden="true">
+                <path
+                  d="M 68 38 Q 110 24 146 38"
+                  stroke="#728477"
+                  strokeWidth="1.25"
+                  strokeDasharray="3 3"
+                  fill="none"
+                />
+                <text
+                  x="107"
+                  y="21"
+                  textAnchor="middle"
+                  fill="#728477"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="7.5"
+                >
+                  REQUEST
+                </text>
+                <path
+                  d="M 204 38 Q 240 24 282 38"
+                  stroke="#E66A42"
+                  strokeWidth="1.5"
+                  fill="none"
+                />
+                <text
+                  x="243"
+                  y="21"
+                  textAnchor="middle"
+                  fill="#E66A42"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="7.5"
+                >
+                  LOW LATENCY
+                </text>
+                <circle cx="46" cy="46" r="24" fill="#FAF8F3" stroke="#D8D3C6" strokeWidth="1" />
+                <text
+                  x="46"
+                  y="49"
+                  textAnchor="middle"
+                  fill="#202521"
+                  fontFamily="Manrope, sans-serif"
+                  fontSize="9"
+                  fontWeight="500"
+                >
+                  Browser
+                </text>
+                <circle cx="175" cy="46" r="30" fill="#FAF8F3" stroke="#E66A42" strokeWidth="1.75" />
+                <text
+                  x="175"
+                  y="43"
+                  textAnchor="middle"
+                  fill="#202521"
+                  fontFamily="Manrope, sans-serif"
+                  fontSize="9.5"
+                  fontWeight="700"
+                >
+                  Edge
+                </text>
+                <text
+                  x="175"
+                  y="55"
+                  textAnchor="middle"
+                  fill="#202521"
+                  fontFamily="Manrope, sans-serif"
+                  fontSize="9.5"
+                  fontWeight="700"
+                >
+                  Worker
+                </text>
+                <circle cx="304" cy="46" r="24" fill="#FAF8F3" stroke="#D8D3C6" strokeWidth="1" />
+                <text
+                  x="304"
+                  y="49"
+                  textAnchor="middle"
+                  fill="#202521"
+                  fontFamily="Manrope, sans-serif"
+                  fontSize="9"
+                  fontWeight="500"
+                >
+                  Sessions
+                </text>
+                <text
+                  x="175"
+                  y="90"
+                  textAnchor="middle"
+                  fill="#858780"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="8"
+                >
+                  Zero server overhead · Cloudflare Workers
+                </text>
+              </svg>
+            </div>
+
             <div className="works-etutorio__copy">
               <h2 id="proj-etutorio-heading" className="works-etutorio__title">
                 eTutorio
@@ -256,9 +355,80 @@ export default function Projects() {
               </span>
             </div>
 
+            <div
+              className="works-mobile-cnn"
+              role="img"
+              aria-label="CNN road sign classifier shapes connected to illustrative softmax confidence bars: STOP 0.96, YIELD 0.03, LIMIT 0.01."
+            >
+              <svg viewBox="0 0 350 94" className="works-mobile-cnn__svg" aria-hidden="true">
+                <polygon points="18,18 34,18 46,30 46,46 34,58 18,58 6,46 6,30" fill="#E66A42" />
+                <circle cx="76" cy="38" r="18" fill="none" stroke="#728477" strokeWidth="2" />
+                <polygon
+                  points="124,20 142,56 106,56"
+                  fill="none"
+                  stroke="#858780"
+                  strokeWidth="2"
+                  strokeLinejoin="round"
+                />
+                <text
+                  x="74"
+                  y="79"
+                  textAnchor="middle"
+                  fill="#858780"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="8"
+                >
+                  CNN · Softmax (illustrative)
+                </text>
+                <line
+                  x1="150"
+                  y1="38"
+                  x2="168"
+                  y2="38"
+                  stroke="#4D544E"
+                  strokeWidth="1.2"
+                  strokeDasharray="3 3"
+                />
+                <text
+                  x="176"
+                  y="14"
+                  fill="#F3F0E8"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="8.5"
+                  fontWeight="600"
+                >
+                  STOP 0.96
+                </text>
+                <rect x="176" y="19" width="168" height="8" rx="4" fill="#2D342F" />
+                <rect x="176" y="19" width="161" height="8" rx="4" fill="#E66A42" />
+                <text
+                  x="176"
+                  y="42"
+                  fill="#9CA39B"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="8.5"
+                >
+                  YIELD 0.03
+                </text>
+                <rect x="176" y="47" width="168" height="8" rx="4" fill="#2D342F" />
+                <rect x="176" y="47" width="18" height="8" rx="4" fill="#728477" />
+                <text
+                  x="176"
+                  y="70"
+                  fill="#9CA39B"
+                  fontFamily="IBM Plex Mono, monospace"
+                  fontSize="8.5"
+                >
+                  LIMIT 0.01
+                </text>
+                <rect x="176" y="75" width="168" height="8" rx="4" fill="#2D342F" />
+                <rect x="176" y="75" width="10" height="8" rx="4" fill="#858780" />
+              </svg>
+            </div>
+
             <div className="works-traffic__copy">
               <h2 id="proj-traffic-heading" className="works-traffic__title">
-                Traffic Sign
+                Traffic Sign{' '}
                 <br />
                 Classifier
               </h2>
@@ -282,7 +452,8 @@ export default function Projects() {
                   rel="noopener noreferrer"
                   className="works-orange-link"
                 >
-                  github.com/Naraksa/traffic-sign-detector →
+                  <span className="works-gh-full">github.com/Naraksa/traffic-sign-detector →</span>
+                  <span className="works-gh-short">GitHub →</span>
                 </a>
               </div>
             </div>

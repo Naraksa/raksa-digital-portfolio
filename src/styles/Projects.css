@@ -581,6 +581,12 @@
   color: var(--ci-graphite);
 }
 
+.works-mobile-edge,
+.works-mobile-cnn,
+.works-gh-short {
+  display: none;
+}
+
 /* ==========================================================================
    Stage 6 — Polluted Air Detector
    ========================================================================== */
@@ -918,7 +924,20 @@
   }
 
   .works-title {
-    gap: 12px;
+    gap: 10px;
+    flex-wrap: nowrap;
+  }
+
+  .works-title__italic {
+    font-size: clamp(42px, 11.5vw, 50px);
+  }
+
+  .works-title__bold {
+    font-size: clamp(34px, 9.5vw, 42px);
+  }
+
+  .stage-eyebrow:empty {
+    display: none;
   }
 
   .works-tabs {
@@ -930,12 +949,27 @@
     min-height: 40px;
   }
 
-  /* ─── Stage 2 — Wanderly (Clean Straight Mobile Grid) ─── */
+  /* ─── Stage 2 — Wanderly (Tilted Archival Plates) ─── */
+  .works-wanderly {
+    overflow-x: clip;
+  }
+
+  .works-wanderly__title {
+    font-size: 44px;
+    margin: 0 0 14px;
+  }
+
+  .works-wanderly__desc {
+    font-size: 13.5px;
+    margin: 0;
+  }
+
   .works-wanderly__collage {
     aspect-ratio: auto;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 26px 16px;
+    padding: 10px 0 8px;
     align-items: start;
   }
 
@@ -943,34 +977,39 @@
   .wplate--cert,
   .wplate--studio {
     border: 3px solid var(--ci-sheet);
-    border-radius: 3px;
+    border-radius: 2px;
+    box-shadow: 0 10px 24px rgba(20, 26, 20, 0.14);
   }
 
   .wplate--pitch {
     position: static;
     grid-column: 1 / -1;
-    width: 100%;
+    width: 106%;
+    margin-left: 4px;
     height: auto;
     aspect-ratio: 350 / 224;
-    transform: none;
+    transform: rotate(-5.5deg);
   }
 
   .wplate--cert {
     position: static;
     grid-column: 1;
     width: 100%;
+    margin-left: 6px;
     height: auto;
     aspect-ratio: 168 / 212;
-    transform: none;
+    transform: rotate(-8.5deg);
   }
 
   .wplate--studio {
     position: static;
     grid-column: 2;
-    width: 100%;
+    width: 112%;
+    margin-left: 10px;
+    margin-top: 4px;
     height: auto;
     aspect-ratio: 168 / 130;
-    transform: none;
+    transform: rotate(2deg);
   }
 
   /* ─── Stage 3 — Engitalize (Minimal Dark Stage + Tilted QR) ─── */
@@ -983,6 +1022,15 @@
 
   .works-eng-content {
     order: 1;
+  }
+
+  .works-eng-title {
+    font-size: 44px;
+  }
+
+  .works-eng-desc {
+    font-size: 13.5px;
+    margin: 12px 0 0;
   }
 
   .works-eng-link,
@@ -1011,95 +1059,127 @@
   }
 
   .works-eng-plaque__qr {
-    width: 152px;
+    width: 144px;
     max-width: none;
-    height: 152px;
+    height: 144px;
     aspect-ratio: 1 / 1;
-    padding: 10px;
+    padding: 8px;
     background: #ffffff;
     border: none;
-    border-radius: 6px;
+    border-radius: 2px;
     box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
-    transform: rotate(9deg);
+    transform: rotate(10deg);
     margin: 0 auto;
   }
 
-  /* ─── Stage 4 — eTutorio Edge Diagram (Mobile Scale) ─── */
-  .et-label--top,
-  .et-label--bottom {
-    font-size: 6.5px;
-    letter-spacing: 0.04em;
+  /* ─── Stage 4 — eTutorio (Title → Compact Diagram → Description → Link) ─── */
+  .works-etutorio__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 44px 20px;
   }
 
-  .et-label--req,
-  .et-label--lat {
-    font-size: 6px;
-    top: 24%;
+  .works-etutorio__copy {
+    display: contents;
   }
 
-  .et-label--browser,
-  .et-label--store {
-    font-size: 7.5px;
-    top: 47%;
-    line-height: 1.2;
+  .works-etutorio__title {
+    order: 1;
+    font-size: 44px;
+    margin: 0;
   }
 
-  .et-label--worker {
-    font-size: 7px;
-    top: 40%;
-    line-height: 1.25;
+  .works-edge-diagram {
+    display: none;
   }
 
-  /* ─── Stage 5 — Traffic Sign Classifier CNN Diagram (Mobile Scale) ─── */
-  .cn-label {
-    font-size: 5.5px;
-    letter-spacing: 0.02em;
+  .works-mobile-edge {
+    display: block;
+    order: 2;
+    width: 100%;
   }
 
-  .cn-label--pipe {
-    font-size: 5px;
-    left: 41.5%;
-    top: 78%;
+  .works-mobile-edge__svg {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
-  .cn-label--foot {
-    font-size: 4.8px;
-    left: 77%;
-    top: 78%;
-    max-width: 44%;
-    white-space: normal;
-    text-align: center;
-    line-height: 1.25;
+  .works-etutorio__desc {
+    order: 3;
+    font-size: 13.5px;
+    margin: 0;
   }
 
-  .cn-label--conf {
-    font-size: 5px;
-    top: 33%;
+  .works-etutorio__copy .works-orange-link {
+    order: 4;
+    align-self: flex-start;
   }
 
-  .cn-label--stop {
-    font-size: 5.5px;
-    top: 37.5%;
+  /* ─── Stage 5 — Traffic Sign Classifier (Single-line Title → Compact CNN Diagram → Description → Links) ─── */
+  .works-traffic__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 44px 20px;
   }
 
-  .cn-label--yield {
-    font-size: 5.5px;
-    top: 47%;
+  .works-traffic__copy {
+    display: contents;
   }
 
-  .cn-label--limit {
-    font-size: 5.5px;
-    top: 56.5%;
+  .works-traffic__title {
+    order: 1;
+    font-size: clamp(32px, 9.2vw, 40px);
+    white-space: nowrap;
+    margin: 0;
+  }
+
+  .works-traffic__title br {
+    display: none;
+  }
+
+  .works-cnn-diagram {
+    display: none;
+  }
+
+  .works-mobile-cnn {
+    display: block;
+    order: 2;
+    width: 100%;
+  }
+
+  .works-mobile-cnn__svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .works-traffic__desc {
+    order: 3;
+    font-size: 13.5px;
+    margin: 0;
   }
 
   .works-traffic__links {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
+    order: 4;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
 
   .works-link-dot {
+    display: inline;
+  }
+
+  .works-gh-full {
     display: none;
+  }
+
+  .works-gh-short {
+    display: inline;
   }
 
   /* ─── Stage 6 — Polluted Air Detector (Photo Between Scatter & Desc) ─── */
@@ -1117,6 +1197,7 @@
   .works-air__title {
     order: 1;
     margin: 0;
+    font-size: 38px;
   }
 
   .works-air__scatter {
@@ -1133,6 +1214,7 @@
   .works-air__desc {
     order: 4;
     margin: 0;
+    font-size: 13.5px;
   }
 
   .works-sage-link {
@@ -1140,11 +1222,22 @@
   }
 
   /* ─── Stage 7 — AUPP SIS (Tilted Collage & Slips) ─── */
+  .works-sis__title {
+    font-size: 38px;
+    margin: 0 0 14px;
+  }
+
+  .works-sis__desc {
+    font-size: 13.5px;
+    margin: 0;
+  }
+
   .works-sis__collage {
     aspect-ratio: auto;
     display: flex;
     flex-direction: column;
     gap: 18px;
+    padding: 0 6px;
   }
 
   .works-sis__wireframe {
@@ -1179,10 +1272,21 @@
     padding: 40px 20px 48px;
   }
 
+  .works-archive-title {
+    font-size: 34px;
+  }
+
   .works-archive-row {
     flex-direction: column;
     align-items: flex-start;
     gap: 4px;
+  }
+
+  .works-archive-row--mastermind {
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--ci-rule-light);
   }
 }
 
