@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" role="img" aria-label="Naraksa Veasna Monogram">
+  <rect x="2" y="2" width="104" height="104" rx="24" fill="#151A33" />
+  <rect x="6" y="6" width="96" height="96" rx="20" fill="none" stroke="#23B1D9" stroke-opacity="0.28" stroke-width="1.5" />
+  <path
+    d="M25 76V32h9.5l18 26.8V32H61v44h-9.2L33.5 49V76H25Z"
+    fill="#FFFFFF"
+  />
+  <path
+    d="M64.5 32h9.8l7.2 28.4L88.8 32h9.2L86 76h-9.3L64.5 32Z"
+    fill="#23B1D9"
+  />
+  <circle cx="88" cy="72" r="4.5" fill="#23B1D9" />
+</svg>

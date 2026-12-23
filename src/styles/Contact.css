@@ -1,451 +1,616 @@
 /* ==========================================================================
-   Contact Page Styling — Spacious & Mobile Responsive Architecture
+   06 — Contact (Open Sunlit Desk)
+   Exact editorial composition matching Figma node 27:289
    ========================================================================== */
 
-.contact-section {
-  position: relative !important;
-  width: 100% !important;
-  padding: 100px 32px 120px !important;
-  border-bottom: 1px solid var(--border, #1e2029) !important;
-  box-sizing: border-box !important;
-  background: transparent !important;
-  min-height: 85vh !important;
-  scroll-margin-top: 80px !important;
+.contact-desk {
+  width: 100%;
+  background: var(--ci-paper);
+  color: var(--ci-ink);
+  overflow-x: clip;
 }
 
-.contact-container {
-  position: relative !important;
-  z-index: 1 !important;
-  max-width: 1300px !important;
-  margin: 0 auto !important;
+.contact-desk-stage {
+  width: 100%;
+  max-width: 1440px;
+  min-height: 1080px;
+  margin: 0 auto;
+  padding: 62px 80px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
 }
 
-.contact-header {
-  text-align: center !important;
-  max-width: 720px !important;
-  margin: 0 auto 56px !important;
+/* ─── Top Editorial Band ───────────────────────────────────────────────── */
+.contact-top-band {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
 }
 
-.contact-header .section-title {
-  font-size: clamp(28px, 3.8vw, 48px) !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.02em !important;
-  color: var(--text-h, #f3f4f6) !important;
-  margin: 0 0 16px !important;
-  line-height: 1.15 !important;
+.contact-intro-block {
+  max-width: 740px;
+  padding-top: 24px;
+  flex: 1;
 }
 
-.contact-subtitle {
-  font-size: 16px !important;
-  line-height: 1.65 !important;
-  color: var(--text-muted, #9ca3af) !important;
-  margin: 0 !important;
+.contact-headline {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  letter-spacing: -0.02em;
 }
 
-/* 2-Column Wide Grid Layout */
-.contact-content {
-  display: grid !important;
-  grid-template-columns: 1fr 1.15fr !important;
-  gap: 64px !important;
-  align-items: start !important;
+.contact-headline-roman {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(46px, 5.83vw, 84px);
+  line-height: 0.98;
+  color: var(--ci-ink);
 }
 
-.contact-info {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 28px !important;
+.contact-headline-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(48px, 5.97vw, 86px);
+  line-height: 0.98;
+  color: var(--ci-mineral);
 }
 
-.contact-message {
-  font-size: 16.5px !important;
-  line-height: 1.75 !important;
-  color: var(--text, #9ca3af) !important;
-  margin: 0 !important;
+.contact-lead {
+  margin: 28px 0 0;
+  max-width: 640px;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--ci-body);
 }
 
-/* Contact Details Cards List */
-.contact-cards-list {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 16px !important;
-  width: 100% !important;
+.contact-photo-figure {
+  margin: 0;
+  flex-shrink: 0;
+  width: min(468px, 36vw);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
 }
 
-.contact-card-item {
-  background: var(--card-bg, #14151d) !important;
-  border: 1px solid var(--border, #1e2029) !important;
-  border-radius: 16px !important;
-  padding: 18px 24px !important;
-  display: flex !important;
-  align-items: center !important;
-  gap: 18px !important;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  box-shadow: var(--shadow) !important;
+.contact-photo-frame {
+  width: 100%;
+  aspect-ratio: 468 / 286;
+  overflow: hidden;
+  background: var(--ci-stone);
+  box-shadow: 0 14px 30px rgba(20, 26, 20, 0.16);
+  transform: rotate(2.5deg);
+  transform-origin: center center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
 }
 
-.contact-card-item:hover {
-  border-color: var(--accent-border, rgba(168, 85, 247, 0.4)) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 0 0 15px var(--accent-glow) !important;
-  transform: translateY(-3px) !important;
+.contact-photo-frame:hover {
+  transform: rotate(0.8deg) translateY(-4px);
+  box-shadow: 0 20px 38px rgba(20, 26, 20, 0.22);
 }
 
-.contact-icon-box {
-  width: 48px !important;
-  height: 48px !important;
-  border-radius: 14px !important;
-  background: var(--accent-bg, rgba(168, 85, 247, 0.12)) !important;
-  border: 1px solid var(--accent-border, rgba(168, 85, 247, 0.3)) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  flex-shrink: 0 !important;
+.contact-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.contact-icon-box svg {
-  width: 22px !important;
-  height: 22px !important;
-  color: var(--accent, #c084fc) !important;
+.contact-photo-caption {
+  font-family: var(--font-tech);
+  font-style: italic;
+  font-size: 10.5px;
+  line-height: 1.58;
+  color: var(--ci-graphite);
+  text-align: right;
 }
 
-.contact-card-text {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 4px !important;
-  flex-grow: 1 !important;
-  word-break: break-word !important;
+/* ─── Bottom Split Desk ────────────────────────────────────────────────── */
+.contact-split-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 420px) minmax(0, 1fr);
+  gap: clamp(48px, 8.33vw, 120px);
+  align-items: start;
 }
 
-.contact-card-label {
-  font-family: var(--mono, monospace) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 1px !important;
-  color: var(--accent, #c084fc) !important;
-  text-transform: uppercase !important;
+/* ─── Left Column: Direct Lines & Telegram Pass ────────────────────────── */
+.contact-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
 }
 
-.contact-card-value {
-  font-size: 16px !important;
-  font-weight: 700 !important;
-  color: var(--text-h, #f3f4f6) !important;
-  text-decoration: none !important;
-  transition: color 0.2s ease !important;
+.contact-direct-lines {
+  border-top: 1px solid var(--ci-ink);
+  display: flex;
+  flex-direction: column;
 }
 
-a.contact-card-value:hover {
-  color: var(--accent, #c084fc) !important;
+.contact-line-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--ci-rule-light);
 }
 
-.copy-btn {
-  background: rgba(255, 255, 255, 0.05) !important;
-  border: 1px solid var(--border, #1e2029) !important;
-  color: var(--text-h, #f3f4f6) !important;
-  border-radius: 20px !important;
-  padding: 6px 14px !important;
-  font-size: 12.5px !important;
-  font-weight: 600 !important;
-  cursor: pointer !important;
-  transition: all 0.25s ease !important;
-  flex-shrink: 0 !important;
+.contact-line-key {
+  font-family: var(--font-tech);
+  font-style: italic;
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--ci-orange);
+  flex-shrink: 0;
 }
 
-.copy-btn:hover {
-  background: var(--accent, #c084fc) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 12px var(--accent-glow) !important;
+.contact-line-val-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
 }
 
-.telegram-card-item {
-  border-color: var(--accent-border) !important;
+.contact-line-val {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--ci-ink);
+  text-decoration: none;
+  transition: color 0.2s ease;
 }
 
-.telegram-card-item:hover {
-  border-color: var(--accent) !important;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 10px var(--accent-glow) !important;
+a.contact-line-val:hover {
+  color: var(--ci-orange);
 }
 
-.telegram-icon-box {
-  background: var(--accent-bg) !important;
-  border-color: var(--accent-border) !important;
+.contact-copy-inline {
+  border: 0;
+  background: transparent;
+  padding: 2px 6px;
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  color: var(--ci-graphite);
+  cursor: pointer;
+  border-bottom: 1px dotted var(--ci-rule-light);
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
-.telegram-icon-box svg {
-  color: var(--accent) !important;
+.contact-copy-inline:hover {
+  color: var(--ci-ink);
+  border-color: var(--ci-ink);
 }
 
-.qr-trigger-btn {
-  background: var(--accent-bg) !important;
-  border-color: var(--accent-border) !important;
-  color: var(--accent) !important;
+.contact-line-profiles {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
 }
 
-.qr-trigger-btn:hover {
-  background: var(--accent) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 10px var(--accent-glow) !important;
+.contact-dot {
+  color: var(--ci-graphite);
 }
 
-/* Embedded Telegram QR Feature Card (Desktop only) */
-.contact-qr-card {
-  background: var(--card-bg, #14151d) !important;
-  border: 1px solid var(--accent-border) !important;
-  border-radius: 20px !important;
-  padding: 24px !important;
-  box-shadow: var(--shadow) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  text-align: center !important;
-  transition: all 0.3s ease !important;
+/* ─── Tilted Ink Telegram Pass ─────────────────────────────────────────── */
+.telegram-pass {
+  margin-top: 56px;
+  width: 100%;
+  max-width: 436px;
+  background: var(--ci-ink);
+  border-radius: 4px;
+  padding: 20px 22px 20px 20px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+  transform: rotate(-3deg);
+  transform-origin: center center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
 }
 
-.contact-qr-card:hover {
-  border-color: var(--accent) !important;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.3), 0 0 12px var(--accent-glow) !important;
+.telegram-pass:hover {
+  transform: rotate(-0.8deg) translateY(-4px);
+  box-shadow: 0 22px 40px rgba(0, 0, 0, 0.28);
 }
 
-.contact-qr-header {
-  margin-bottom: 16px !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
+.telegram-pass-qr-btn {
+  border: 0;
+  padding: 5px;
+  border-radius: 6px;
+  background: #000000;
+  cursor: zoom-in;
+  flex-shrink: 0;
+  display: block;
+  transition: transform 0.2s ease;
 }
 
-.qr-badge {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 6px !important;
-  padding: 3px 10px !important;
-  border-radius: 20px !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  text-transform: uppercase !important;
-  background: var(--accent-bg) !important;
-  border: 1px solid var(--accent-border) !important;
-  color: var(--accent) !important;
-  margin-bottom: 8px !important;
+.telegram-pass-qr-btn:hover {
+  transform: scale(1.03);
 }
 
-.contact-qr-title {
-  font-size: 18px !important;
-  font-weight: 800 !important;
-  color: var(--text-h, #e2e4e9) !important;
-  margin: 0 0 4px !important;
+.telegram-pass-qr-btn:focus-visible {
+  outline: 2px solid var(--ci-orange);
+  outline-offset: 3px;
 }
 
-.contact-qr-desc {
-  font-size: 13px !important;
-  color: var(--text-muted, #9ca3af) !important;
-  margin: 0 !important;
-  max-width: 260px !important;
-  line-height: 1.4 !important;
+.telegram-pass-qr-inner {
+  width: 128px;
+  height: 128px;
+  background: #ffffff;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
-.contact-qr-preview-wrapper {
-  background: transparent !important;
-  padding: 0 !important;
-  border-radius: 18px !important;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35) !important;
-  margin-bottom: 16px !important;
-  cursor: pointer !important;
-  position: relative !important;
-  overflow: hidden !important;
-  width: 175px !important;
-  height: 205px !important;
-  box-sizing: border-box !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  transition: transform 0.25s ease !important;
+.telegram-pass-qr-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.contact-qr-preview-wrapper:hover {
-  transform: scale(1.03) !important;
+.telegram-pass-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
 }
 
-.contact-qr-img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: contain !important;
-  border-radius: 16px !important;
-  display: block !important;
+.telegram-pass-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 30px;
+  line-height: 1.06;
+  color: var(--ci-on-dark);
 }
 
-.qr-hover-overlay {
-  position: absolute !important;
-  inset: 0 !important;
-  background: rgba(0, 0, 0, 0.6) !important;
-  backdrop-filter: blur(2px) !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  color: #ffffff !important;
-  font-size: 12px !important;
-  font-weight: 700 !important;
-  opacity: 0 !important;
-  transition: opacity 0.25s ease !important;
-  border-radius: 16px !important;
+.telegram-pass-desc {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ci-on-dark-muted);
 }
 
-.contact-qr-preview-wrapper:hover .qr-hover-overlay {
-  opacity: 1 !important;
+.telegram-pass-link {
+  font-family: var(--font-tech);
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.58;
+  color: var(--ci-mineral-light);
+  text-decoration: none;
+  margin-top: 2px;
+  transition: color 0.2s ease;
 }
 
-.contact-qr-actions {
-  width: 100% !important;
+.telegram-pass-link:hover {
+  color: var(--ci-on-dark);
 }
 
-.btn-contact-telegram {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  padding: 10px 20px !important;
-  border-radius: 99px !important;
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  color: #ffffff !important;
-  background: var(--accent) !important;
-  border: 1px solid var(--accent) !important;
-  text-decoration: none !important;
-  box-shadow: 0 4px 12px var(--accent-glow) !important;
-  transition: all 0.25s ease !important;
-  box-sizing: border-box !important;
+/* ─── Right Column: Frameless Bottom-Border Form ───────────────────────── */
+.contact-note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  max-width: 740px;
+  width: 100%;
+  padding-top: 6px;
 }
 
-.btn-contact-telegram:hover {
-  filter: brightness(1.08) !important;
-  transform: translateY(-2px) !important;
-  box-shadow: 0 6px 16px var(--accent-glow) !important;
+.contact-form-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 52px;
 }
 
-.telegram-pill:hover {
-  background: var(--accent-bg) !important;
-  border-color: var(--accent) !important;
-  color: var(--accent) !important;
-  box-shadow: 0 4px 12px var(--accent-glow) !important;
+.contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-/* Form Column Styling */
-.contact-form {
-  background: var(--card-bg, #14151d) !important;
-  border: 1px solid var(--border, #1e2029) !important;
-  border-radius: 24px !important;
-  padding: 40px 36px !important;
-  box-shadow: var(--shadow), 0 20px 45px rgba(0, 0, 0, 0.3) !important;
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 22px !important;
-  transition: border-color 0.3s ease !important;
+.contact-field-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.contact-form:hover {
-  border-color: var(--accent-border, rgba(168, 85, 247, 0.4)) !important;
+.contact-field-label {
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--ci-ink);
 }
 
-.form-title {
-  font-size: 22px !important;
-  font-weight: 800 !important;
-  color: var(--text-h, #f3f4f6) !important;
-  margin: 0 0 6px !important;
-  letter-spacing: -0.01em !important;
+.contact-field-counter {
+  font-family: var(--font-tech);
+  font-size: 11px;
+  line-height: 1.58;
+  color: var(--ci-graphite);
 }
 
-.form-group {
-  display: flex !important;
-  flex-direction: column !important;
-  gap: 8px !important;
+.contact-field-input {
+  width: 100%;
+  height: 44px;
+  padding: 0 0 10px;
+  border: 0;
+  border-bottom: 1.25px solid var(--ci-ink);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ci-ink);
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 15px;
+  line-height: 1.58;
+  outline: none;
+  transition: border-color 0.2s ease;
 }
 
-.form-group label {
-  font-size: 13.5px !important;
-  font-weight: 700 !important;
-  color: var(--text-h, #f3f4f6) !important;
+.contact-field-input::placeholder {
+  color: var(--ci-graphite);
+  opacity: 1;
 }
 
-.form-group input,
-.form-group textarea {
-  padding: 14px 18px !important;
-  border-radius: 12px !important;
-  border: 1px solid var(--border, #1e2029) !important;
-  background: var(--bg, #0d0e12) !important;
-  color: var(--text-h, #f3f4f6) !important;
-  font-family: var(--sans, system-ui) !important;
-  font-size: 15px !important;
-  transition: all 0.25s ease !important;
-  box-sizing: border-box !important;
-  width: 100% !important;
+.contact-field-input:focus {
+  border-bottom-color: var(--ci-orange);
 }
 
-.form-group input:focus,
-.form-group textarea:focus {
-  outline: none !important;
-  border-color: var(--accent, #c084fc) !important;
-  box-shadow: 0 0 18px var(--accent-glow) !important;
+.contact-field-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
-.form-group input::placeholder,
-.form-group textarea::placeholder {
-  color: var(--text-muted, #6b7280) !important;
+.contact-field-textarea {
+  height: auto;
+  min-height: 150px;
+  resize: vertical;
+  padding-top: 4px;
 }
 
-.btn-submit {
-  width: 100% !important;
-  padding: 16px 28px !important;
-  font-size: 15.5px !important;
-  font-weight: 800 !important;
-  border-radius: 30px !important;
-  margin-top: 10px !important;
-  box-shadow: 0 8px 25px var(--accent-glow) !important;
+/* Form Status Alerts */
+.contact-alert {
+  padding: 14px 16px;
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-family: var(--font-editorial);
+  font-size: 13.5px;
+  line-height: 1.5;
 }
 
-/* Mobile & Tablet Responsiveness */
-@media (max-width: 1024px) {
-  .contact-content {
-    grid-template-columns: 1fr !important;
-    gap: 40px !important;
+.contact-alert--success {
+  background: rgba(114, 132, 119, 0.14);
+  border-left: 3px solid var(--ci-mineral);
+  color: var(--ci-ink);
+}
+
+.contact-alert--error {
+  background: rgba(230, 106, 66, 0.1);
+  border-left: 3px solid var(--ci-orange);
+  color: var(--ci-ink);
+}
+
+.contact-alert-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-alert-fallbacks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-left: 26px;
+}
+
+.contact-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  color: var(--ci-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.contact-fallback-link:hover {
+  color: var(--ci-orange);
+}
+
+/* Footer Action Row */
+.contact-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.contact-reply-note {
+  margin: 0;
+  font-family: var(--font-tech);
+  font-style: italic;
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--ci-graphite);
+}
+
+.contact-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ci-orange);
+  color: var(--ci-sheet);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-send-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(230, 106, 66, 0.28);
+}
+
+.contact-send-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.contact-send-btn:focus-visible {
+  outline: 2px solid var(--ci-ink);
+  outline-offset: 3px;
+}
+
+.contact-send-arrow {
+  width: 15px;
+  height: 15px;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.contact-send-btn:hover:not(:disabled) .contact-send-arrow {
+  transform: translateX(2px);
+}
+
+/* ─── Responsive Breakpoints ───────────────────────────────────────────── */
+@media (max-width: 1080px) {
+  .contact-desk-stage {
+    padding: 48px 32px 84px;
+    min-height: auto;
+    gap: 52px;
   }
-  .contact-form {
-    padding: 32px 24px !important;
+
+  .contact-top-band {
+    flex-direction: column;
+    gap: 36px;
   }
-  .contact-qr-card {
-    display: none !important;
+
+  .contact-intro-block {
+    padding-top: 0;
+    max-width: 100%;
+  }
+
+  .contact-photo-figure {
+    width: min(480px, 100%);
+    align-items: flex-start;
+  }
+
+  .contact-photo-frame {
+    transform: rotate(1.5deg);
+  }
+
+  .contact-photo-caption {
+    text-align: left;
+  }
+
+  .contact-split-grid {
+    grid-template-columns: 1fr;
+    gap: 56px;
+  }
+
+  .contact-direct-lines {
+    max-width: 560px;
+  }
+
+  .telegram-pass {
+    margin-top: 40px;
+    transform: rotate(-1.5deg);
+  }
+
+  .contact-note-form {
+    max-width: 100%;
   }
 }
 
-@media (max-width: 768px) {
-  .contact-section {
-    padding: 95px 16px 60px !important;
-    scroll-margin-top: 80px !important;
+@media (max-width: 680px) {
+  .contact-desk-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 32px 20px 56px;
   }
-  .contact-header {
-    margin-bottom: 32px !important;
+
+  .contact-top-band,
+  .contact-intro-block,
+  .contact-split-grid,
+  .contact-left-col {
+    display: contents;
   }
-  .contact-content {
-    grid-template-columns: 1fr !important;
-    gap: 32px !important;
+
+  .contact-lead {
+    order: 1;
+    margin: 0;
+    font-size: 14px;
   }
-  .contact-card-item {
-    flex-wrap: wrap !important;
-    padding: 16px !important;
+
+  .contact-note-form {
+    order: 2;
+    padding-top: 0;
+    gap: 32px;
   }
-  .contact-card-value {
-    font-size: 14.5px !important;
+
+  .contact-form-pair {
+    grid-template-columns: 1fr;
+    gap: 32px;
   }
-  .contact-form {
-    padding: 24px 18px !important;
-    border-radius: 18px !important;
+
+  .contact-photo-figure {
+    order: 3;
+    width: 100%;
   }
-  .contact-qr-card {
-    display: none !important;
+
+  .contact-photo-frame {
+    transform: none;
   }
-  .direct-social-row {
-    justify-content: center !important;
+
+  .contact-headline {
+    order: 4;
   }
-  .social-pill {
-    padding: 8px 16px !important;
-    font-size: 12.5px !important;
+
+  .contact-direct-lines {
+    order: 5;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contact-line-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+    padding: 14px 0;
+  }
+
+  .telegram-pass {
+    display: none;
+  }
+
+  .contact-action-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
   }
 }

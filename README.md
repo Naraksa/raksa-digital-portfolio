@@ -1,130 +1,68 @@
-# 🚀 Modern Personal Portfolio — Raksa
+# Veasna Naraksa (Raksa) — Portfolio
 
-A modern, responsive, and performance-optimized personal portfolio web application built with **React**, **Vite**, and **Vanilla CSS**. Features dynamic theme styling, responsive navigation, multi-category project showcases, community activity sliders, interactive photo lightboxes, and Docker deployment configurations.
+Personal portfolio of **Veasna Naraksa (Raksa)** — fourth-year B.S. Software Development student at AUPP (AMT full-ride scholar) and third-year B.A. in English student at IFL, RUPP.
 
----
+## Tech Stack
 
-## ✨ Features
+- **Framework:** React 19, Vite 8, React Router 7
+- **Icons:** Lucide React
+- **Styling:** Pure CSS with custom design tokens (no Tailwind)
+- **Typography:** `Instrument Serif`, `Manrope`, and `IBM Plex Mono`
+- **Palette:** Ink `#202521` · Archive Paper `#F3F0E8` · Mineral Green `#728477` · Signal Orange `#E66A42`
 
-- **🎨 Modern Glassmorphic Design**: Built using custom CSS tokens, smooth transitions, HSL color palettes, neon accents, and interactive micro-animations.
-- **📱 Ultra-Responsive Layout**: Designed & tested for seamless viewing across desktop, tablet, and mobile screen sizes.
-- **🎓 Dual University & Education Showcase**: Interactive section highlighting education (AUPP & IFL) with photo galleries and achievement metrics.
-- **💼 Categorized Work & Projects**: Filterable project showcases across **Software**, **Data Science**, **AI**, and **Engineering** with live demo links and `Repository Only` indicators.
-- **🤝 Community & Leadership Section**: Interactive hero slider and cards highlighting volunteering, events, and community activities.
-- **📝 Tech Blog & Articles**: Responsive blog preview layout for sharing technical knowledge and experiences.
-- **🔍 Fullscreen Lightbox & Gallery**: Interactive media viewer with zoom, full-resolution preview, and caption modal support.
-- **⚡ High Performance & Lightweight**: Built with Vite HMR, optimized asset loading, lazy rendering, and Oxlint configuration.
-- **🐳 Docker & Nginx Ready**: Multi-stage production Docker build served via Nginx with Gzip compression and static caching.
+## Routes
 
----
+- `/` — Home (Orbital Hero, Dual-Degree Venn, featured projects, and closing call to action)
+- `/projects` — Works (filterable showcase across Web, Data & ML, and UX Research)
+- `/about` — About (dual-degree narrative, skill rings, education path, and 15 certificates)
+- `/community` — Community (campus, national, and regional leadership with gouache & documentary frames)
+- `/resume` — CV (readable archival dossier with direct PDF download)
+- `/contact` — Contact (direct channels, Telegram QR modal, and note submission form)
 
-## 📂 Project Structure
+Responsive mobile layouts (`<= 680px` / `<= 760px`) are tuned separately inside CSS `@media` queries without altering the desktop composition.
+
+## Project Structure
 
 ```text
 my-portfolio/
-├── public/                 # Static public assets & favicon
+├── public/
+│   ├── Veasna-Naraksa-CV.pdf   # Direct-download CV (replace file to update)
+│   ├── favicon.* / og-banner.svg
+│   └── qr-code.*
 ├── src/
-│   ├── assets/             # Images, certificates, and event galleries
-│   ├── components/         # Modular presentational React components
-│   │   ├── About.jsx       # Education, skills, timeline & galleries
-│   │   ├── Blog.jsx        # Technical articles & blog cards
-│   │   ├── Community.jsx   # Community slider & volunteering events
-│   │   ├── Contact.jsx     # Contact form & social media links
-│   │   ├── Footer.jsx      # Footer layout & copyright
-│   │   ├── Hero.jsx        # Interactive hero section & featured cards
-│   │   ├── Lightbox.jsx    # Fullscreen image viewer modal
-│   │   ├── ProjectCard.jsx # Reusable project card with status indicators
-│   │   └── Projects.jsx    # Filterable project portfolio grid
+│   ├── assets/                 # Photos, illustrations, diagrams, and certificates
+│   ├── components/             # Route views and shared UI (Lightbox, TelegramModal, Footer)
 │   ├── data/
-│   │   └── portfolioData.js # Central single source of truth for portfolio content
-│   ├── styles/             # Dedicated CSS stylesheets for components
-│   ├── App.css             # Global layout, sticky navbar & mobile drawer
-│   ├── App.jsx             # Main application router & state coordinator
-│   ├── index.css           # Design tokens, color system, and resets
-│   └── main.jsx            # React root entry point
-├── Dockerfile              # Multi-stage Docker production build configuration
-├── docker-compose.yml      # Docker Compose setup (Port 8080)
-├── nginx.conf              # Nginx server routing & Gzip caching configuration
-├── package.json            # Project scripts and dependencies
-└── vite.config.js          # Vite build configuration
+│   │   └── portfolioData.js    # Profile contact links and 15 certificates
+│   ├── styles/                 # Pure CSS stylesheets & design tokens
+│   ├── App.jsx                 # Routing and responsive navbar
+│   └── main.jsx                # Application entry point
+├── Dockerfile
+├── docker-compose.yml
+├── nginx.conf
+├── vercel.json
+└── vite.config.js
 ```
 
----
-
-## 🛠️ Tech Stack
-
-- **Frontend**: React 18, Vite
-- **Styling**: Vanilla CSS3 (CSS Variables, Flexbox/Grid, Animations)
-- **Tooling & Linting**: Oxlint, ESLint
-- **Deployment**: Docker, Nginx Alpine
-
----
-
-## 🚀 Quick Start
-
-### 1. Local Development
-
-Install dependencies and launch Vite development server with Hot Module Replacement (HMR):
+## Scripts
 
 ```bash
-# Install dependencies
 npm install
-
-# Start development server
-npm run dev
+npm run dev      # Start local dev server
+npm run lint     # Run oxlint checks
+npm run build    # Build production bundle to dist/
+npm run preview  # Preview production build locally
 ```
 
-Open `http://localhost:5173` in your browser.
+### Updating the Downloadable CV
 
-### 2. Linting & Code Verification
+Replace `public/Veasna-Naraksa-CV.pdf` using the same filename; no code changes are required.
 
-```bash
-# Run oxlint checks
-npm run lint
-```
+## Deployment
 
-### 3. Production Build
+- **Vercel:** Configured via `vercel.json`.
+- **Docker / Nginx:** Configured via `Dockerfile`, `docker-compose.yml`, and `nginx.conf`.
 
-Build and optimize static assets for production:
+## License
 
-```bash
-# Build production bundle
-npm run build
-
-# Preview production build locally
-npm run preview
-```
-
----
-
-## 🐳 Docker Deployment
-
-To build and run the application inside a production-ready **Nginx** container:
-
-```bash
-# Build and launch with Docker Compose
-docker compose up -d --build
-```
-
-Access the production site at `http://localhost:8080`.
-
-To stop the container:
-```bash
-docker compose down
-```
-
----
-
-## ✏️ Modifying Portfolio Content
-
-All dynamic content — including personal bio, education details, programming skills, featured projects, community events, and social links — is centrally managed in:
-
-📄 `src/data/portfolioData.js`
-
-Simply update the data objects in `portfolioData.js` to instantly update content across the website!
-
----
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
+Available under the [MIT License](LICENSE).

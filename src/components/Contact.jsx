@@ -1,39 +1,18 @@
 import { useState } from 'react';
-import { useInView } from '../hooks/useInView.js';
+import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
+import { profile } from '../data/portfolioData.js';
 import TelegramModal from './TelegramModal.jsx';
-import telegramQrImg from '../assets/telegram_qr.png';
+import phnomPenhImg from '../assets/orbital/contact-phnom-penh.png';
+import telegramQrImg from '../assets/orbital/telegram-qr-vnr.png';
+import arrowSignal from '../assets/orbital/arrow-signal.svg';
 import '../styles/Contact.css';
 
-export default function Contact({
-  message,
-  email = 'naraksaveasna@gmail.com',
-  location = 'Phnom Penh, Cambodia'
-}) {
+export default function Contact() {
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' });
   const [status, setStatus] = useState({ type: '', text: '' });
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [activeFaq, setActiveFaq] = useState(null);
   const [showTelegramQR, setShowTelegramQR] = useState(false);
-
-  const [headerRef, headerInView] = useInView(0.1);
-  const [infoRef, infoInView] = useInView(0.1);
-  const [formRef, formInView] = useInView(0.1);
-
-  const faqs = [
-    {
-      question: 'What type of projects or roles are you looking for?',
-      answer: 'I am looking for Full-Stack Software Engineering opportunities, React/TypeScript web app development, EdTech applications, and AI/Machine Learning research collaborations.'
-    },
-    {
-      question: 'Are you available for remote work or local consulting?',
-      answer: 'Yes! I am available for both remote software engineering projects and local technology or TESL educational consulting.'
-    },
-    {
-      question: 'How quickly can I expect a response?',
-      answer: 'I usually respond to messages within 24 hours. You can also reach out directly via LinkedIn or Email.'
-    }
-  ];
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -41,15 +20,15 @@ export default function Contact({
   };
 
   const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
+    navigator.clipboard.writeText(profile.email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2500);
+    setTimeout(() => setCopied(false), 2200);
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
-      setStatus({ type: 'error', text: 'Please fill in all required fields.' });
+      setStatus({ type: 'error', text: 'Please fill in your name, email, and message.' });
       return;
     }
     if (!/\S+@\S+\.\S+/.test(formData.email)) {
@@ -61,7 +40,7 @@ export default function Contact({
     setStatus({ type: '', text: '' });
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${email}`, {
+      const res = await fetch(`https://formsubmit.co/ajax/${profile.email}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -70,248 +49,288 @@ export default function Contact({
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
-          _subject: formData.subject || `Portfolio Contact Message from ${formData.name}`,
+          _subject: formData.subject || `Portfolio Inquiry from ${formData.name}`,
           message: formData.message,
           _captcha: 'false'
         })
       });
 
-      const data = await res.json();
-      if (res.ok || data.success === 'true' || data.success === true) {
-        setStatus({ type: 'success', text: 'Thank you! Your message has been sent directly to my inbox.' });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && (data.success === 'true' || data.success === true)) {
+        setStatus({ type: 'success', text: 'Message sent. I will reply within 24 hours.' });
         setFormData({ name: '', email: '', subject: '', message: '' });
       } else {
-        setStatus({ type: 'success', text: 'Message received! Thank you for reaching out.' });
-        setFormData({ name: '', email: '', subject: '', message: '' });
+        setStatus({
+          type: 'error',
+          text:
+            data.message ||
+            'Unable to send through the form right now. Your message is preserved—please email or message on Telegram directly.'
+        });
       }
     } catch {
-      setStatus({ type: 'success', text: 'Thank you! Your message was submitted successfully.' });
-      setFormData({ name: '', email: '', subject: '', message: '' });
+      setStatus({
+        type: 'error',
+        text: 'Network error while sending. Your message is preserved—please email or message on Telegram directly.'
+      });
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section id="contact" className="contact-section">
-      <div className="contact-container">
-        <header className="contact-header">
-          <span className="badge-category">Get In Touch</span>
-          <h2 ref={headerRef} className={`section-title reveal ${headerInView ? 'in-view' : ''}`}>
-            Let's Build & Innovate Together
-          </h2>
-          <p className="contact-subtitle">
-            Whether you have a software project, educational initiative, or just want to say hello, my inbox is always open.
-          </p>
-        </header>
+    <section id="contact" className="contact-desk" aria-labelledby="contact-heading">
+      <div className="contact-desk-stage">
+        {/* Top Editorial Band */}
+        <div className="contact-top-band">
+          <div className="contact-intro-block">
+            <h1 id="contact-heading" className="contact-headline">
+              <span className="contact-headline-roman">Always glad to talk about</span>
+              <span className="contact-headline-italic">interesting problems.</span>
+            </h1>
+            <p className="contact-lead">
+              Software developer internships, practical web collaborations, UX research, or youth
+              community work — Phnom Penh or remote. Still figuring things out; that’s kind of the
+              point.
+            </p>
+          </div>
 
-        <div className="contact-content">
-          {/* Contact Info Column */}
-          <div ref={infoRef} className={`contact-info reveal-left ${infoInView ? 'in-view' : ''} delay-1`}>
-            {/* <p className="contact-message">{message}</p> */}
+          <figure className="contact-photo-figure">
+            <div className="contact-photo-frame">
+              <img
+                src={phnomPenhImg}
+                alt="Sunlit architecture in Phnom Penh, Cambodia"
+                className="contact-photo-img"
+              />
+            </div>
+            <figcaption className="contact-photo-caption">
+              11.55° N, 104.92° E · Phnom Penh
+            </figcaption>
+          </figure>
+        </div>
 
-            <div className="contact-cards-list">
-              <div className="contact-card-item">
-                <div className="contact-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                    <polyline points="22,6 12,13 2,6" />
-                  </svg>
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Direct Email</span>
-                  <a href={`mailto:${email}`} className="contact-card-value">
-                    {email}
+        {/* Bottom Split Desk */}
+        <div className="contact-split-grid">
+          {/* Left Column: Direct Lines + Telegram Pass */}
+          <div className="contact-left-col">
+            <div className="contact-direct-lines" aria-label="Direct contact channels">
+              <div className="contact-line-row">
+                <span className="contact-line-key">email</span>
+                <div className="contact-line-val-group">
+                  <a href={`mailto:${profile.email}`} className="contact-line-val">
+                    {profile.email}
                   </a>
+                  <button
+                    type="button"
+                    className="contact-copy-inline"
+                    onClick={handleCopyEmail}
+                    aria-label={copied ? 'Email copied to clipboard' : 'Copy email address'}
+                  >
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
                 </div>
-                <button className="copy-btn" onClick={handleCopyEmail} title="Copy email">
-                  {copied ? '✓ Copied' : 'Copy'}
-                </button>
               </div>
 
-              <div className="contact-card-item telegram-card-item">
-                <div className="contact-icon-box telegram-icon-box">
-                  <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.48-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.88 8.01-3.44 3.81-1.58 4.6-1.86 5.12-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.21-.04.37z" />
-                  </svg>
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Telegram Direct</span>
-                  <a href="https://t.me/UR_RAKSA" target="_blank" rel="noopener noreferrer" className="contact-card-value">
-                    @UR_RAKSA
-                  </a>
-                </div>
-                <button
-                  type="button"
-                  className="copy-btn qr-trigger-btn"
-                  onClick={() => setShowTelegramQR(true)}
-                  title="Scan Telegram QR Code"
+              <div className="contact-line-row">
+                <span className="contact-line-key">telegram</span>
+                <a
+                  href={profile.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="contact-line-val"
                 >
-                  QR Code
-                </button>
+                  {profile.telegramHandle}&nbsp;&nbsp;→
+                </a>
               </div>
 
-              <div className="contact-card-item">
-                <div className="contact-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-                    <circle cx="12" cy="10" r="3" />
-                  </svg>
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Location</span>
-                  <span className="contact-card-value">{location}</span>
-                </div>
+              <div className="contact-line-row">
+                <span className="contact-line-key">profiles</span>
+                <span className="contact-line-val contact-line-profiles">
+                  <a
+                    href="https://github.com/Naraksa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-line-val"
+                  >
+                    GitHub →
+                  </a>
+                  <span className="contact-dot" aria-hidden="true">
+                    ·
+                  </span>
+                  <a
+                    href="https://www.linkedin.com/in/naraksa-veasna"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="contact-line-val"
+                  >
+                    LinkedIn →
+                  </a>
+                </span>
               </div>
 
-              <div className="contact-card-item">
-                <div className="contact-icon-box">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <circle cx="12" cy="12" r="10" />
-                    <polyline points="12 6 12 12 16 14" />
-                  </svg>
-                </div>
-                <div className="contact-card-text">
-                  <span className="contact-card-label">Response Time</span>
-                  <span className="contact-card-value">Within 24 hours</span>
-                </div>
+              <div className="contact-line-row">
+                <span className="contact-line-key">timezone</span>
+                <span className="contact-line-val">Phnom Penh&nbsp;&nbsp;·&nbsp;&nbsp;UTC+7</span>
               </div>
             </div>
 
-            {/* Embedded Telegram QR Feature Card */}
-            <div className="contact-qr-card">
-              <div className="contact-qr-header">
-                <span className="qr-badge">Quick Scan</span>
-                <h4 className="contact-qr-title">Instant Telegram Connect</h4>
-                <p className="contact-qr-desc">Scan with your camera or Telegram app to message immediately</p>
-              </div>
-              <div className="contact-qr-preview-wrapper" onClick={() => setShowTelegramQR(true)} title="Tap to expand QR code">
-                <img src={telegramQrImg} alt="Telegram QR Code @UR_RAKSA" className="contact-qr-img" />
-                <div className="qr-hover-overlay">
-                  <span>Tap to Expand</span>
-                </div>
-              </div>
-              <div className="contact-qr-actions">
-                <a href="https://t.me/UR_RAKSA" target="_blank" rel="noopener noreferrer" className="btn-contact-telegram">
-                  Open @UR_RAKSA ↗
+            {/* Tilted Ink Telegram Pass */}
+            <div className="telegram-pass" aria-label="Telegram direct chat pass">
+              <button
+                type="button"
+                className="telegram-pass-qr-btn"
+                onClick={() => setShowTelegramQR(true)}
+                aria-label="Enlarge Telegram QR code for @VNR_RAKSA"
+              >
+                <span className="telegram-pass-qr-inner">
+                  <img
+                    src={telegramQrImg}
+                    alt={`Telegram QR code for ${profile.telegramHandle}`}
+                    className="telegram-pass-qr-img"
+                  />
+                </span>
+              </button>
+
+              <div className="telegram-pass-copy">
+                <h2 className="telegram-pass-title">Message on Telegram</h2>
+                <p className="telegram-pass-desc">
+                  Scan to open a direct chat with {profile.telegramHandle}.
+                </p>
+                <a
+                  href={profile.telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="telegram-pass-link"
+                >
+                  t.me/VNR_RAKSA →
                 </a>
               </div>
             </div>
-
-            <div className="direct-social-row">
-              <a href="https://github.com/Naraksa" target="_blank" rel="noopener noreferrer" className="social-pill">
-                GitHub ↗
-              </a>
-              <a href="https://www.linkedin.com/in/naraksa-veasna" target="_blank" rel="noopener noreferrer" className="social-pill">
-                LinkedIn ↗
-              </a>
-              <a href="https://www.facebook.com/share/17oJU3AEhw/" target="_blank" rel="noopener noreferrer" className="social-pill">
-                Facebook ↗
-              </a>
-              <a href="https://t.me/UR_RAKSA" target="_blank" rel="noopener noreferrer" className="social-pill telegram-pill">
-                Telegram ↗
-              </a>
-            </div>
           </div>
 
-          {/* Contact Form Column */}
-          <form
-            ref={formRef}
-            onSubmit={handleSubmit}
-            className={`contact-form reveal-right ${formInView ? 'in-view' : ''} delay-2`}
-          >
-            <h3 className="form-title">Send a Direct Message</h3>
+          {/* Right Column: Frameless Bottom-Border Note Form */}
+          <form onSubmit={handleSubmit} className="contact-note-form" noValidate>
+            <div className="contact-form-pair">
+              <div className="contact-field">
+                <label htmlFor="contact-name" className="contact-field-label">
+                  Name
+                </label>
+                <input
+                  id="contact-name"
+                  className="contact-field-input"
+                  type="text"
+                  name="name"
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Your name"
+                  disabled={isSubmitting}
+                  required
+                />
+              </div>
 
-            <div className="form-group">
-              <label htmlFor="contact-name">Your Name *</label>
-              <input
-                id="contact-name"
-                type="text"
-                name="name"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="e.g. Alex Johnson"
-                disabled={isSubmitting}
-                required
-              />
+              <div className="contact-field">
+                <label htmlFor="contact-email" className="contact-field-label">
+                  Email
+                </label>
+                <input
+                  id="contact-email"
+                  className="contact-field-input"
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="you@company.com"
+                  disabled={isSubmitting}
+                  required
+                />
+              </div>
             </div>
 
-            <div className="form-group">
-              <label htmlFor="contact-email">Your Email *</label>
-              <input
-                id="contact-email"
-                type="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="alex@example.com"
-                disabled={isSubmitting}
-                required
-              />
-            </div>
-
-            <div className="form-group">
-              <label htmlFor="contact-subject">Subject (Optional)</label>
+            <div className="contact-field">
+              <label htmlFor="contact-subject" className="contact-field-label">
+                Topic (optional)
+              </label>
               <input
                 id="contact-subject"
+                className="contact-field-input"
                 type="text"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
-                placeholder="Project Inquiry / Collaboration"
+                placeholder="Internship, collaboration, or just saying hi"
                 disabled={isSubmitting}
               />
             </div>
 
-            <div className="form-group">
-              <div className="label-row">
-                <label htmlFor="contact-message">Message *</label>
-                <span className="char-count">{formData.message.length} / 500</span>
+            <div className="contact-field">
+              <div className="contact-field-label-row">
+                <label htmlFor="contact-message" className="contact-field-label">
+                  Message
+                </label>
+                <span className="contact-field-counter">{formData.message.length} / 500</span>
               </div>
               <textarea
                 id="contact-message"
+                className="contact-field-input contact-field-textarea"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                placeholder="Hi Naraksa, I'd like to discuss a project..."
+                placeholder="Write your note here..."
                 rows="5"
-                maxLength="500"
+                maxLength={500}
                 disabled={isSubmitting}
                 required
               />
             </div>
 
-            {status.text && <div className={`form-status ${status.type}`}>{status.text}</div>}
+            {status.text && (
+              <div
+                className={`contact-alert ${
+                  status.type === 'error' ? 'contact-alert--error' : 'contact-alert--success'
+                }`}
+                role={status.type === 'error' ? 'alert' : 'status'}
+              >
+                <div className="contact-alert-top">
+                  {status.type === 'error' ? (
+                    <AlertCircle size={16} strokeWidth={2} aria-hidden="true" />
+                  ) : (
+                    <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
+                  )}
+                  <span>{status.text}</span>
+                </div>
+                {status.type === 'error' && (
+                  <div className="contact-alert-fallbacks">
+                    <a href={`mailto:${profile.email}`} className="contact-fallback-link">
+                      <Mail size={13} strokeWidth={2} aria-hidden="true" />
+                      <span>Email Directly</span>
+                    </a>
+                    <a
+                      href={profile.telegramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="contact-fallback-link"
+                    >
+                      <Send size={13} strokeWidth={2} aria-hidden="true" />
+                      <span>Telegram {profile.telegramHandle}</span>
+                    </a>
+                  </div>
+                )}
+              </div>
+            )}
 
-            <button type="submit" className="btn btn-primary btn-submit" disabled={isSubmitting}>
-              {isSubmitting ? 'Sending Message...' : 'Send Message →'}
-            </button>
+            <div className="contact-action-row">
+              <p className="contact-reply-note">
+                “Works on my machine.” Replies usually within 24h.
+              </p>
+              <button type="submit" className="contact-send-btn" disabled={isSubmitting}>
+                <span>{isSubmitting ? 'Sending...' : 'Send Note'}</span>
+                <img src={arrowSignal} alt="" aria-hidden="true" className="contact-send-arrow" />
+              </button>
+            </div>
           </form>
         </div>
-
-        {/* FAQ Accordion Section */}
-        <div className="faq-section">
-          <h3 className="faq-title">Frequently Asked Questions</h3>
-          <div className="faq-list">
-            {faqs.map((faq, idx) => (
-              <div
-                key={idx}
-                className={`faq-item ${activeFaq === idx ? 'active' : ''}`}
-                onClick={() => setActiveFaq(activeFaq === idx ? null : idx)}
-              >
-                <div className="faq-question">
-                  <span>{faq.question}</span>
-                  <span className="faq-toggle-icon">{activeFaq === idx ? '−' : '+'}</span>
-                </div>
-                {activeFaq === idx && <p className="faq-answer">{faq.answer}</p>}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Telegram QR Code Modal */}
-        <TelegramModal isOpen={showTelegramQR} onClose={() => setShowTelegramQR(false)} />
       </div>
+
+      <TelegramModal isOpen={showTelegramQR} onClose={() => setShowTelegramQR(false)} />
     </section>
   );
 }

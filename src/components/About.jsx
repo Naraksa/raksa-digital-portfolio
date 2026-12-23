@@ -1,636 +1,368 @@
-import { useState, useEffect } from 'react';
-import { useInView } from '../hooks/useInView.js';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { certifications } from '../data/portfolioData.js';
 import Lightbox from './Lightbox.jsx';
+
+import imgPersonalBook from '../assets/orbital/about-personal-book.jpg';
+import imgAuppLab from '../assets/orbital/aupp-lab.jpg';
+import imgIflAward from '../assets/orbital/about-ifl-award.jpg';
+import imgSpringGrad from '../assets/orbital/about-spring-grad.jpg';
+import imgHsGouache from '../assets/orbital/about-hs-gouache.jpg';
+
+import svgLensCircle from '../assets/orbital/about-lens-circle.svg';
+import svgCapsuleOrbit from '../assets/orbital/about-capsule-orbit.svg';
+import svgSkillRings from '../assets/orbital/concentric-skill-rings.svg';
+import svgWindingPath from '../assets/orbital/winding-education-path.svg';
+
 import '../styles/About.css';
 
-// ─── Personal & Graduation ───────────────────────────────────────────────────
-import profPhoto         from '../assets/personal/ProfPhoto.jpg';
-import memPhoto          from '../assets/personal/IMG_20260618_202919_875.JPG';
-import springGradPhoto   from '../assets/personal/Spring Grad.JPG';
-import springGrad2       from '../assets/personal/Spring Grad (2).JPG';
-import springGrad1       from '../assets/personal/springgrad.JPG';
-import personalPhoto     from '../assets/personal/personalphoto.JPG';
+const skillNodes = [
+  // Inner Core — Working With
+  { name: 'JavaScript', tier: 'core', dotX: 53.2, dotY: 34.3, lblX: 49.5, lblY: 30.8 },
+  { name: 'React', tier: 'core', dotX: 65.7, dotY: 41.4, lblX: 67.8, lblY: 40.9 },
+  { name: 'Python', tier: 'core', dotX: 66.5, dotY: 56.1, lblX: 68.5, lblY: 55.6 },
+  { name: 'Git / GitHub', tier: 'core', dotX: 52.6, dotY: 64.6, lblX: 48.3, lblY: 67.0 },
+  { name: 'HTML / CSS', tier: 'core', dotX: 40.2, dotY: 57.1, lblX: 29.0, lblY: 56.8 },
+  { name: 'UX / Figma', tier: 'core', dotX: 39.8, dotY: 42.8, lblX: 29.0, lblY: 41.9 },
+  // Middle Orbit — Building Fluency
+  { name: 'TypeScript', tier: 'middle', dotX: 42.7, dotY: 23.0, lblX: 38.6, lblY: 20.1 },
+  { name: 'Next.js', tier: 'middle', dotX: 72.4, dotY: 28.9, lblX: 74.4, lblY: 28.3 },
+  { name: 'Flask / APIs', tier: 'middle', dotX: 80.4, dotY: 55.4, lblX: 82.3, lblY: 54.9 },
+  { name: 'SQL & DBs', tier: 'middle', dotX: 64.4, dotY: 75.5, lblX: 66.5, lblY: 75.3 },
+  { name: 'CF Workers', tier: 'middle', dotX: 36.7, dotY: 72.5, lblX: 26.8, lblY: 74.5 },
+  { name: 'Testing', tier: 'middle', dotX: 25.7, dotY: 44.5, lblX: 17.5, lblY: 43.8 },
+  // Outer Horizon — Exploring
+  { name: 'TensorFlow / ML', tier: 'outer', dotX: 72.3, dotY: 12.5, lblX: 74.3, lblY: 11.2 },
+  { name: 'AWS Cloud', tier: 'outer', dotX: 86.2, dotY: 74.0, lblX: 88.2, lblY: 73.9 },
+  { name: 'Docker & Nginx', tier: 'outer', dotX: 33.9, dotY: 86.4, lblX: 20.0, lblY: 88.5 },
+  { name: 'DNS & WebDAV', tier: 'outer', dotX: 19.3, dotY: 26.0, lblX: 6.4, lblY: 24.4 }
+];
 
-// ─── Certificates ─────────────────────────────────────────────────────────────
-import awsCert           from '../assets/certificate/aws_cloud_foundation.png';
-import aiCert            from '../assets/certificate/Coursera_20Artificial_20Intelligence_20Essentials_20V2.png';
-import advReactCert      from '../assets/certificate/advancedReact.jpeg';
-import frontendTsCert    from '../assets/certificate/FrontendTS.jpeg';
-import advTsCert         from '../assets/certificate/advancedTS.jpeg';
-import jsCert            from '../assets/certificate/JS.jpeg';
-import uxuiCert          from '../assets/certificate/UXUI.jpeg';
-import dataCert          from '../assets/certificate/datascience.jpeg';
-import htmlcssCert       from '../assets/certificate/htmlcss.jpeg';
-import introFrontendCert from '../assets/certificate/introtofrontend.jpeg';
-import mobileCert        from '../assets/certificate/mobiledev.jpeg';
-import pythonCert        from '../assets/certificate/python.jpeg';
-import gitCert           from '../assets/certificate/versionControl.jpeg';
+const skillTiers = [
+  {
+    id: 'core',
+    title: 'Inner Core — Working With',
+    desc: 'Everyday comfort in shipped projects.',
+    items: 'JavaScript, React, Python, Git / GitHub, HTML / CSS, UX / Figma'
+  },
+  {
+    id: 'middle',
+    title: 'Middle Orbit — Building Fluency',
+    desc: 'Used in coursework & live apps.',
+    items: 'TypeScript, Next.js, Flask / APIs, SQL & DBs, Cloudflare Workers, Testing'
+  },
+  {
+    id: 'outer',
+    title: 'Outer Horizon — Exploring',
+    desc: 'Ongoing learning, not mastery.',
+    items: 'TensorFlow / ML, AWS Cloud, Docker & Nginx, DNS & WebDAV'
+  }
+];
 
-// ─── AUPP ─────────────────────────────────────────────────────────────────────
-import aupp1             from '../assets/Aupp/aupp.jpg';
-import aupp2             from '../assets/Aupp/aupp (2).jpg';
-import aupp3             from '../assets/Aupp/aupp (3).jpg';
-import aupp4             from '../assets/Aupp/aupp (4).jpg';
-import aupp5             from '../assets/Aupp/aupp (5).jpg';
+const certRotations = [-4, 3, -2, 4, -3, 2, -3, 3, 3, -3, 2, -4, 3, -2, 4];
 
-// ─── IFL ──────────────────────────────────────────────────────────────────────
-import ifl1              from '../assets/IFL/ifl.jpg';
-import ifl2              from '../assets/IFL/ifl (2).jpg';
-import ifl3              from '../assets/IFL/ifl (3).jpg';
-import ifl4              from '../assets/IFL/ifl (4).jpg';
-import ifl5              from '../assets/IFL/ifl (5).jpg';
-import ifl6              from '../assets/IFL/ifl (6).jpg';
-import ifl7              from '../assets/IFL/ifl (7).jpg';
-import ifl8              from '../assets/IFL/ifl (8).jpg';
-
-// ─── Highschool ───────────────────────────────────────────────────────────────
-import hs1               from '../assets/Highschool/hs.jpg';
-import hs2               from '../assets/Highschool/hs (2).jpg';
-import hs3               from '../assets/Highschool/hs (3).jpg';
-import hs4               from '../assets/Highschool/hs (4).jpg';
-import hs5               from '../assets/Highschool/hs (5).jpg';
-import hs6               from '../assets/Highschool/hs (6).jpg';
-
-// ─── Spring Career Village ────────────────────────────────────────────────────
-import spring1           from '../assets/Spring_Career_Village/spring career village.jpg';
-import spring2           from '../assets/Spring_Career_Village/spring career village (2).jpg';
-import spring3           from '../assets/Spring_Career_Village/spring career village (3).jpg';
-import spring4           from '../assets/Spring_Career_Village/spring career village (4).jpg';
-import spring5           from '../assets/Spring_Career_Village/spring career village (5).jpg';
-import spring6           from '../assets/Spring_Career_Village/spring career village (6).jpg';
-
-// ─── Spring Halloween ─────────────────────────────────────────────────────────
-import hw1               from '../assets/Spring_Halloween/halloween.jpg';
-import hw2               from '../assets/Spring_Halloween/halloween (2).jpg';
-import hw3               from '../assets/Spring_Halloween/halloween (3).jpg';
-import hw4               from '../assets/Spring_Halloween/halloween (4).jpg';
-import hw5               from '../assets/Spring_Halloween/halloween (5).jpg';
-
-function AboutSlideshow({ images = [], title = '', onPhotoClick }) {
-  const [activeIdx, setActiveIdx] = useState(0);
-
-  useEffect(() => {
-    if (images.length <= 1) return;
-    const interval = setInterval(() => {
-      setActiveIdx((prev) => (prev + 1) % images.length);
-    }, 3200);
-    return () => clearInterval(interval);
-  }, [images.length]);
-
-  return (
-    <div className="about-slideshow-container" onClick={() => onPhotoClick && onPhotoClick(activeIdx)}>
-      {images.map((imgSrc, idx) => (
-        <div key={idx} className={`about-slide ${idx === activeIdx ? 'active' : ''}`}>
-          <img src={imgSrc} alt={`${title} slide ${idx + 1}`} loading="lazy" />
-          <div className="about-slideshow-overlay">
-            <span>Click to browse full gallery — Photo {idx + 1} of {images.length}</span>
-          </div>
-        </div>
-      ))}
-      <div className="about-slideshow-dots">
-        {images.map((_, idx) => (
-          <span key={idx} className={`about-dot ${idx === activeIdx ? 'active' : ''}`} />
-        ))}
-      </div>
-    </div>
-  );
-}
+const educationGallery = [
+  { src: imgAuppLab, alt: 'AUPP Software Development — classroom coding session' },
+  { src: imgIflAward, alt: 'IFL, RUPP — Excellence Award (2nd Most Outstanding Student, AY 2025–26)' },
+  { src: imgSpringGrad, alt: 'Spring Education Center — GEP 12 graduation' },
+  { src: imgHsGouache, alt: 'Hun Sen Thnal Totoueng High School graduating cohort (editorial gouache vignette)' }
+];
 
 export default function About() {
-  const [mainRef, mainInView] = useInView(0.1);
-  const [edu1Ref, edu1InView] = useInView(0.1);
-  const [edu2Ref, edu2InView] = useInView(0.1);
-  const [schRef, schInView] = useInView(0.1);
-  const [dualRef, dualInView] = useInView(0.1);
-  const [skillsRef, skillsInView] = useInView(0.1);
-  const [auppRef, auppInView] = useInView(0.1);
-  const [iflRef, iflInView] = useInView(0.1);
-  const [factsRef, factsInView] = useInView(0.1);
-  const [certRef, certInView] = useInView(0.1);
-  const [visionRef, visionInView] = useInView(0.1);
+  const [activeTier, setActiveTier] = useState(null);
+  const [showVerifyLinks, setShowVerifyLinks] = useState(false);
+  const [lightboxState, setLightboxState] = useState(null);
 
-  const programmingSkillsData = [
-    { name: 'PYTHON', level: '90%', value: 90, gradient: 'gradient-cyan' },
-    { name: 'JAVASCRIPT', level: '90%', value: 90, gradient: 'gradient-gold' },
-    { name: 'REACT', level: '90%', value: 90, gradient: 'gradient-cyan' },
-    { name: 'TYPESCRIPT', level: '70%', value: 70, gradient: 'gradient-yellow' },
-    { name: 'HTML & CSS', level: '95%', value: 95, gradient: 'gradient-magenta' },
-    { name: 'JAVA', level: '60%', value: 60, gradient: 'gradient-orange' },
-    { name: 'GIT & GITHUB', level: '85%', value: 85, gradient: 'gradient-gold' },
-    { name: 'FIGMA', level: '75%', value: 75, gradient: 'gradient-pink' }
-  ];
-
-  const englishSkillsData = [
-    { name: 'READING', level: 'B2', value: 75, gradient: 'gradient-magenta' },
-    { name: 'WRITING', level: 'B2', value: 75, gradient: 'gradient-magenta' },
-    { name: 'LISTENING', level: 'B2', value: 75, gradient: 'gradient-magenta' },
-    { name: 'SPEAKING', level: 'B2', value: 75, gradient: 'gradient-magenta' },
-    { name: 'VOCABULARY', level: 'B2', value: 75, gradient: 'gradient-magenta' },
-    { name: 'GRAMMAR', level: 'B2', value: 75, gradient: 'gradient-magenta' }
-  ];
-
-  const [lightboxOpen, setLightboxOpen] = useState(false);
-  const [lightboxImages, setLightboxImages] = useState([]);
-  const [lightboxIndex, setLightboxIndex] = useState(0);
-
-  // Accordion state for university skills
-  const [expandedSkill, setExpandedSkill] = useState(null);
-
-  const toggleSkill = (id) => {
-    setExpandedSkill((prev) => (prev === id ? null : id));
+  const openLightbox = (images, initialIndex, title) => {
+    setLightboxState({ images, initialIndex, title });
   };
 
-  const openLightbox = (imgs, idx) => {
-    setLightboxImages(imgs);
-    setLightboxIndex(idx);
-    setLightboxOpen(true);
-  };
+  const certGallery = certifications.map((c) => ({
+    src: c.image,
+    alt: `${c.title} — ${c.issuer} (${c.date})`
+  }));
 
-  const lifeSnaps = [
-    { url: aupp1, alt: 'Collaborating at AUPP' },
-    { url: aupp2, alt: 'Life at AUPP campus' },
-    { url: ifl1, alt: 'Institute of Foreign Languages' },
-    { url: ifl2, alt: 'IFL campus moments' },
-    { url: memPhoto, alt: 'A memorable day' },
-    { url: aupp3, alt: 'AUPP community gathering' },
-    { url: springGrad1, alt: 'Graduation moment' },
-    { url: personalPhoto, alt: 'Personal portrait' }
-  ];
-
-  // Designated galleries utilizing ALL asset images
-  const hsGallery     = [hs1, hs2, hs3, hs4, hs5, hs6];
-  const springGallery = [memPhoto, springGradPhoto, springGrad1, springGrad2];
-  const auppGallery   = [aupp1, aupp2, aupp3, aupp4, aupp5];
-  const iflGallery    = [ifl1, ifl2, ifl3, ifl4, ifl5, ifl6, ifl7, ifl8];
-
-  const certifications = [
-    { title: 'AWS Cloud Foundation', issuer: 'Amazon Web Services (AWS)', img: awsCert },
-    { title: 'Artificial Intelligence Essentials', issuer: 'IBM / Coursera', img: aiCert },
-    { title: 'Advanced React & Architecture', issuer: 'Meta Frontend Developer', img: advReactCert },
-    { title: 'Frontend Development with TypeScript', issuer: 'Meta Frontend Developer', img: frontendTsCert },
-    { title: 'Advanced TypeScript Applications', issuer: 'Meta Frontend Developer', img: advTsCert },
-    { title: 'JavaScript Programming', issuer: 'Meta Frontend Developer', img: jsCert },
-    { title: 'UX/UI Design Fundamentals', issuer: 'Meta Frontend Developer', img: uxuiCert },
-    { title: 'Data Science & Analysis', issuer: 'Meta Frontend Developer', img: dataCert },
-    { title: 'Responsive Web Design (HTML/CSS)', issuer: 'Meta Frontend Developer', img: htmlcssCert },
-    { title: 'Introduction to Frontend Development', issuer: 'Meta Frontend Developer', img: introFrontendCert },
-    { title: 'Mobile Application Development', issuer: 'Meta Frontend Developer', img: mobileCert },
-    { title: 'Python Programming & AI', issuer: 'Meta Frontend Developer', img: pythonCert },
-    { title: 'Version Control with Git & GitHub', issuer: 'Meta Frontend Developer', img: gitCert }
-  ];
-
-  // University Skills Data with detailed descriptions
-  const softwareSkills = [
-    {
-      id: 'sw-1',
-      title: 'Full Stack Web Architecture',
-      desc: 'Mastered building scalable web applications using React.js, Node.js, Express, RESTful APIs, and relational/non-relational database design.'
-    },
-    {
-      id: 'sw-2',
-      title: 'AI & Machine Learning Engineering',
-      desc: 'Developed computer vision, natural language processing, and predictive ML algorithms using Python, PyTorch, Scikit-Learn, and OpenCV.'
-    },
-    {
-      id: 'sw-3',
-      title: 'Cloud Computing & DevOps Infrastructure',
-      desc: 'Hands-on experience deploying cloud solutions on AWS, Docker containerization, CI/CD automation pipelines, and serverless architectures.'
-    },
-    {
-      id: 'sw-4',
-      title: 'Software Architecture & Design Patterns',
-      desc: 'Architecting clean, maintainable software systems adhering to SOLID principles, object-oriented design, and decoupled component trees.'
-    },
-    {
-      id: 'sw-5',
-      title: 'Problem-Solving & Data Structures',
-      desc: 'Mastering algorithmic optimization, dynamic programming, tree/graph traversals, and rigorous computational complexity analysis.'
-    }
-  ];
-
-  const englishSkills = [
-    {
-      id: 'eng-1',
-      title: 'Advancing English Macro Skills',
-      desc: 'In-depth mastery of second-language acquisition theory, phonetics, advanced syntax, and methodology for teaching reading, writing, listening, and speaking.'
-    },
-    {
-      id: 'eng-2',
-      title: 'Global Studies & Cross-Cultural Relations',
-      desc: 'Analyzing international relations, global diplomatic history, cross-cultural communication dynamics, and educational policies.'
-    },
-    {
-      id: 'eng-3',
-      title: 'Communication & Public Speaking',
-      desc: 'Delivering persuasive presentations, mastering audience engagement strategies, debate techniques, and interpersonal leadership.'
-    },
-    {
-      id: 'eng-4',
-      title: 'Critical Thinking & Curriculum Design',
-      desc: 'Designing outcome-driven lesson plans, educational assessment rubrics, and interactive student-centered learning materials.'
-    },
-    {
-      id: 'eng-5',
-      title: 'Advanced Research & Academic Writing',
-      desc: 'Conducting empirical qualitative & quantitative educational research, writing formal literature reviews, and thesis methodology.'
-    }
-  ];
+  const topCerts = certifications.slice(0, 8);
+  const bottomCerts = certifications.slice(8, 15);
+  const verifiableCerts = certifications.filter((c) => Boolean(c.verifyUrl));
 
   return (
     <div className="about-page">
-      {/* Main Intro Section */}
-      <section ref={mainRef} className={`about-main-section reveal ${mainInView ? 'in-view' : ''}`}>
-        <div className="row">
-          <div className="col-text">
-            <span className="badge-category">Who I am</span>
-            <h1 className="about-heading">about.</h1>
-            <p className="intro-text">
-              I'm a software developer, English educator, and community service enthusiast based in Phnom Penh, Cambodia.
-            </p>
-            <p className="description-text">
-              Hello! I'm Naraksa Veasna, a multidisciplinary learner passionate about technology, education, and community development. I believe meaningful impact is created by combining technical expertise, effective communication, and servant leadership.
-              <br /><br />
-              My journey has been shaped by academic excellence, continuous learning, and active involvement in youth and digital communities across Cambodia. Today, I pursue two complementary degrees while dedicating my time to software development, English education, and community initiatives that empower young people.
-            </p>
-          </div>
-          <div className="col-image align-center">
-            <div className="portrait-container">
-              <img src={profPhoto} alt="Naraksa Veasna Profile" className="main-portrait" />
-              <div className="portrait-glow" />
-            </div>
-          </div>
-        </div>
+      {/* ─── Stage 1: Venn Opening (Mineral Green) ─────────────────────── */}
+      <section className="stage stage--mineral about-opening" aria-labelledby="about-heading">
+        <div className="stage-inner about-opening__inner">
+          <img src={svgLensCircle} alt="" className="about-lens-circle" aria-hidden="true" />
+          <img src={svgCapsuleOrbit} alt="" className="about-capsule-orbit" aria-hidden="true" />
 
-        {/* Life Snaps Strip */}
-        <div className="snaps-strip">
-          {lifeSnaps.map((snap, idx) => (
-            <div key={idx} className="snap-wrapper" onClick={() => openLightbox(lifeSnaps.map(s => s.url), idx)}>
-              <img src={snap.url} alt={snap.alt} className="snap-img" />
-              <div className="snap-overlay">
-                <span>{snap.alt}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+          <div className="about-opening__copy">
+            <h1 id="about-heading" className="about-title">
+              <span className="about-title__regular">Between how systems work</span>
+              <span className="about-title__italic">and how people understand them.</span>
+            </h1>
 
-      {/* High School Academic Excellence */}
-      <section ref={edu1Ref} className={`education-background-section reveal ${edu1InView ? 'in-view' : ''}`}>
-        <div className="row flex-align-center">
-          <div className="col-text block-text-col">
-            <span className="badge-category">Education Background</span>
-            <h2>High School Academic Excellence</h2>
-            <h4 className="edu-school">Hun Sen Thnal Totoueng High School</h4>
-            <p className="description-text" style={{ marginTop: '16px' }}>
-              Graduated with an <strong>A Grade</strong> in the Cambodian National Upper Secondary Examination (Baccalaureate). Recognized as one of the school's outstanding students in Mathematics and Physics, graduating first in my cohort.
-              <br /><br />
-              My time in high school built a strong foundation in analytical problem solving, logical reasoning, and maths, which inspired me to pursue computer engineering and software studies.
+            <p className="about-bio">
+              I am Raksa (Veasna Naraksa) — a fourth-year B.S. Software Development student at AUPP
+              (AMT full-ride scholarship) and third-year B.A. in English student at IFL, RUPP.
+              Studying both disciplines keeps me curious about both implementation and human
+              context.
+            </p>
+            <p className="about-bio about-bio--second">
+              I value conceptual clarity over buzzwords — asking why something works, where a model
+              fails, and whether what I build actually helps someone.
             </p>
           </div>
-          <div className="col-image half-section-gallery">
-            <AboutSlideshow images={hsGallery} title="High School Academic Excellence" onPhotoClick={(idx) => openLightbox(hsGallery, idx)} />
+
+          <div className="about-portrait-wrap">
+            <button
+              type="button"
+              className="about-portrait-capsule"
+              onClick={() =>
+                openLightbox(
+                  [{ src: imgPersonalBook, alt: 'Raksa reading — warm portrait in front of vinyl and wood shelving' }],
+                  0,
+                  'Raksa'
+                )
+              }
+              aria-label="Enlarge portrait of Raksa reading"
+            >
+              <img src={imgPersonalBook} alt="Raksa holding an open yellow book in front of wood shelving" />
+            </button>
+            <p className="about-coords">11.55° N · Phnom Penh</p>
           </div>
         </div>
       </section>
 
-      {/* English & Leadership Discovery */}
-      <section ref={edu2Ref} className={`education-background-section dark-section reveal ${edu2InView ? 'in-view' : ''}`}>
-        <div className="row reverse-row flex-align-center">
-          <div className="col-text block-text-col">
-            <span className="badge-category">Education Background</span>
-            <h2>English & Leadership Discovery</h2>
-            <h4 className="edu-school">Spring Education Center</h4>
-            <p className="description-text" style={{ marginTop: '16px' }}>
-              Completed the General English Program (GEP 12), ranking Top 3 in the final exit examination. Received a full IELTS preparation scholarship and achieved an IELTS Overall Band Score of 6.5.
-              <br /><br />
-              Spring became the space where I discovered my passion for leadership, volunteering, and community engagement. Beyond academic lessons, it gave me a platform to collaborate with student ambassadors and lead charity projects.
+      {/* ─── Stage 2: Concentric Skill Rings (Archive Paper) ───────────── */}
+      <section className="stage stage--paper about-skills" aria-labelledby="skills-heading">
+        <div className="stage-inner about-skills__inner">
+          <div className="skill-rings-stage" aria-hidden="true">
+            <img src={svgSkillRings} alt="" className="skill-rings-svg" />
+            <span className="skill-rings-core-label">core</span>
+
+            {skillNodes.map((node) => {
+              const isDimmed = activeTier !== null && activeTier !== node.tier;
+              const isHighlighted = activeTier === node.tier;
+              return (
+                <div
+                  key={node.name}
+                  className={`skill-node skill-node--${node.tier} ${isDimmed ? 'is-dimmed' : ''} ${isHighlighted ? 'is-active' : ''}`}
+                >
+                  <span
+                    className="skill-node__dot"
+                    style={{ left: `${node.dotX}%`, top: `${node.dotY}%` }}
+                  />
+                  <span
+                    className="skill-node__label"
+                    style={{ left: `${node.lblX}%`, top: `${node.lblY}%` }}
+                  >
+                    {node.name}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <div className="about-skills__legend">
+            <h2 id="skills-heading" className="about-skills__title">
+              Exposure is not
+              <br />
+              mastery.
+            </h2>
+            <p className="about-skills__desc">
+              Skills don’t sit in flat columns — they sit at different distances of confidence. I
+              keep exploring honestly without inflating what I’ve only touched.
             </p>
-          </div>
-          <div className="col-image half-section-gallery">
-            <AboutSlideshow images={springGallery} title="English & Leadership Discovery" onPhotoClick={(idx) => openLightbox(springGallery, idx)} />
-          </div>
-        </div>
-      </section>
 
-      {/* Scholarships & Recognition Section with Side Photo */}
-      <section ref={schRef} className={`scholarships-section dark-section reveal ${schInView ? 'in-view' : ''}`}>
-        <div className="row flex-align-center">
-          <div className="col-text text-left">
-            <h2 className="scholarships-title">Scholarships & Recognition</h2>
-            <p className="scholarships-intro">
-              My academic achievements and commitment to learning have been recognized through several highly competitive scholarships:
-            </p>
-            <div className="scholarship-cards-list">
-              <div className="scholarship-card-item">
-                <div className="scholarship-card-icon">🏆</div>
-                <div className="scholarship-card-content">
-                  <h3>AMT Scholarship</h3>
-                  <p>Awarded to pursue a Bachelor of Science in Software Development at AUPP.</p>
-                </div>
-              </div>
-
-              <div className="scholarship-card-item">
-                <div className="scholarship-card-icon">🏆</div>
-                <div className="scholarship-card-content">
-                  <h3>MoEYS Scholarship</h3>
-                  <p>Prestigious government scholarship from Ministry of Education, Youth and Sport.</p>
-                </div>
-              </div>
-
-              <div className="scholarship-card-item">
-                <div className="scholarship-card-icon">🏆</div>
-                <div className="scholarship-card-content">
-                  <h3>100% Scholarship — Acleda University</h3>
-                  <p>Full tuition waiver academic award from Acleda University of Business.</p>
-                </div>
-              </div>
-
-              <div className="scholarship-card-item">
-                <div className="scholarship-card-icon">🏆</div>
-                <div className="scholarship-card-content">
-                  <h3>100% Scholarship — University of Cambodia</h3>
-                  <p>Full tuition academic scholarship for undergraduate studies.</p>
-                </div>
-              </div>
-
-              <div className="scholarship-card-item">
-                <div className="scholarship-card-icon">🏆</div>
-                <div className="scholarship-card-content">
-                  <h3>100% Scholarship — Spring Education</h3>
-                  <p>Full academic scholarship award for GEP and IELTS preparation programs.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-image align-center">
-            <div className="scholarships-visual">
-              <img src={springGradPhoto} alt="Scholarships & Graduation Recognition" className="scholarships-img" />
-              <div className="scholarships-glow" />
-              <div className="scholarship-image-badge">Academic Honors & Awards</div>
+            <div className="skill-tier-list" role="group" aria-label="Highlight skill orbit tier">
+              {skillTiers.map((tier) => {
+                const selected = activeTier === tier.id;
+                return (
+                  <button
+                    key={tier.id}
+                    type="button"
+                    className={`skill-tier-btn ${selected ? 'is-selected' : ''}`}
+                    onMouseEnter={() => setActiveTier(tier.id)}
+                    onMouseLeave={() => setActiveTier(null)}
+                    onClick={() => setActiveTier((prev) => (prev === tier.id ? null : tier.id))}
+                    aria-pressed={selected}
+                  >
+                    <span className={`tier-dot tier-dot--${tier.id}`} aria-hidden="true" />
+                    <span className="tier-copy">
+                      <span className="tier-title">{tier.title}</span>
+                      <span className="tier-desc">{tier.desc}</span>
+                      <span className="tier-mobile-items">{tier.items}</span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
       </section>
 
-      {/* University Studies — Dual Degree Skills Breakdown */}
-      <section ref={dualRef} className={`university-studies-section reveal ${dualInView ? 'in-view' : ''}`}>
-        <div className="row row-full">
-          <h2 className="section-title-center">University Studies</h2>
+      {/* ─── Stage 3: Diagonal Education Path (Warm Stone) ─────────────── */}
+      <section className="stage stage--stone about-edu" aria-labelledby="education-heading">
+        <div className="stage-inner about-edu__inner">
+          <h2 id="education-heading" className="sr-only">Education Path</h2>
+          <img src={svgWindingPath} alt="" className="edu-winding-path" aria-hidden="true" />
 
-          <div className="split-layout-wrapper">
-            {/* Left Column — Software Development */}
-            <div className="developer-half">
-              <h2>Software Development</h2>
-              <div className="company-tag">AMERICAN UNIVERSITY OF PHNOM PENH (AUPP)</div>
-              
-              <ul className="discipline-list">
-                {softwareSkills.map((skill) => {
-                  const isExpanded = expandedSkill === skill.id;
-                  return (
-                    <li
-                      key={skill.id}
-                      className={`discipline-item ${isExpanded ? 'active' : ''}`}
-                      onClick={() => toggleSkill(skill.id)}
-                    >
-                      <div className="discipline-item-header">
-                        <span className="skill-title-text">{skill.title}</span>
-                        <span className={`skill-arrow ${isExpanded ? 'expanded' : ''}`}>▼</span>
-                      </div>
-                      {isExpanded && (
-                        <div className="skill-desc-expanded">
-                          <p>{skill.desc}</p>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
+          {/* Stop 1 — AUPP */}
+          <article className="edu-stop edu-stop--aupp">
+            <h3 className="edu-title edu-title--serif">B.S. Software Development</h3>
+            <p className="edu-sub">AUPP · Year 4 · AMT full-ride scholarship</p>
+            <button
+              type="button"
+              className="edu-photo edu-photo--aupp"
+              onClick={() => openLightbox(educationGallery, 0, 'Education Journey')}
+              aria-label="Enlarge AUPP coding lab photo"
+            >
+              <img src={imgAuppLab} alt="AUPP students working on laptops in class" />
+            </button>
+          </article>
 
-            {/* Central Graphic Dial */}
-            <div className="discipline-split-graphic">
-              <div className="outer-dial">
-                <span className="dial-label left-label">CODE</span>
-                <div className="inner-divider" />
-                <span className="dial-label right-label">TEACH</span>
-              </div>
-            </div>
+          {/* Stop 2 — IFL */}
+          <article className="edu-stop edu-stop--ifl">
+            <h3 className="edu-title edu-title--serif-italic">B.A. in English</h3>
+            <p className="edu-sub">
+              IFL, Royal University of Phnom Penh · Year 3 · 2nd Most Outstanding Student (AY
+              2025–26)
+            </p>
+            <button
+              type="button"
+              className="edu-photo edu-photo--ifl"
+              onClick={() => openLightbox(educationGallery, 1, 'Education Journey')}
+              aria-label="Enlarge IFL Excellence Award certificate photo"
+            >
+              <img src={imgIflAward} alt="IFL Excellence Award certificate beside a Canon digital camera" />
+            </button>
+          </article>
 
-            {/* Right Column — English Education (TESL) */}
-            <div className="communicator-half">
-              <h2>English Education (TESL)</h2>
-              <div className="company-tag">INSTITUTE OF FOREIGN LANGUAGES (IFL)</div>
+          {/* Stop 3 — Spring GEP 12 */}
+          <article className="edu-stop edu-stop--spring">
+            <h3 className="edu-title edu-title--bold">GEP 12 (Top 3) &amp; IELTS 6.5</h3>
+            <p className="edu-sub edu-sub--graphite">
+              Spring Education Center · full IELTS prep scholarship
+            </p>
+            <button
+              type="button"
+              className="edu-photo edu-photo--spring"
+              onClick={() => openLightbox(educationGallery, 2, 'Education Journey')}
+              aria-label="Enlarge Spring Education Center graduation portrait"
+            >
+              <img src={imgSpringGrad} alt="Raksa holding his Spring Education Center graduation folio" />
+            </button>
+          </article>
 
-              <ul className="discipline-list">
-                {englishSkills.map((skill) => {
-                  const isExpanded = expandedSkill === skill.id;
-                  return (
-                    <li
-                      key={skill.id}
-                      className={`discipline-item ${isExpanded ? 'active' : ''}`}
-                      onClick={() => toggleSkill(skill.id)}
-                    >
-                      <div className="discipline-item-header">
-                        <span className="skill-title-text">{skill.title}</span>
-                        <span className={`skill-arrow ${isExpanded ? 'expanded' : ''}`}>▼</span>
-                      </div>
-                      {isExpanded && (
-                        <div className="skill-desc-expanded">
-                          <p>{skill.desc}</p>
-                        </div>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-          </div>
+          {/* Stop 4 — BacII */}
+          <article className="edu-stop edu-stop--bacii">
+            <h3 className="edu-title edu-title--bold">BacII National Exam — Grade A</h3>
+            <p className="edu-sub edu-sub--italic">
+              Other scholarship opportunities: RUPP, AUB, UC, CADT &amp; Spring Ed.
+            </p>
+            <button
+              type="button"
+              className="edu-photo edu-photo--hs"
+              onClick={() => openLightbox(educationGallery, 3, 'Education Journey')}
+              aria-label="Enlarge high school graduating cohort illustration"
+            >
+              <img src={imgHsGouache} alt="Editorial gouache vignette of Cambodian high school cohort" />
+            </button>
+          </article>
         </div>
       </section>
 
-      {/* My Skills Section — Just below Dual University Studies */}
-      <section ref={skillsRef} className={`skills-chart-section reveal ${skillsInView ? 'in-view' : ''}`}>
-        <div className="skills-section-header">
-          <h2 className="skills-main-title">My skills</h2>
-        </div>
+      {/* ─── Stage 4: Fanned Certificate Ribbon (Archive Paper) ────────── */}
+      <section className="stage stage--paper about-certs" aria-labelledby="certs-heading">
+        <div className="stage-inner about-certs__inner">
+          <header className="certs-header">
+            <h2 id="certs-heading" className="certs-title">
+              Fifteen artifacts of learning
+            </h2>
+            <p className="certs-sub">
+              Meta, Edureka, Johns Hopkins, IBM, Google · plus AWS Academy (Cloud Foundations,
+              Architecting &amp; Operations)
+            </p>
+          </header>
 
-        <div className="skills-charts-grid">
-          {/* Programming Skills Column */}
-          <div className="skills-chart-column">
-            <h3 className="chart-column-title">PROGRAMMING SKILLS</h3>
-            <div className="chart-axis-header">
-              <span className="axis-label-item">NEWBIE</span>
-              <span className="axis-label-item">GEEK</span>
-              <span className="axis-label-item">NINJA</span>
-              <span className="axis-label-item">JEDI</span>
-            </div>
-            <div className="chart-bars-list">
-              {programmingSkillsData.map((skill, idx) => (
-                <div key={idx} className="bar-item-row">
-                  <div className="bar-item-meta">
-                    <span className="bar-item-name">{skill.name}</span>
-                    <span className="bar-item-value">{skill.level}</span>
-                  </div>
-                  <div className="bar-track-bg">
-                    <div
-                      className={`bar-fill-line ${skill.gradient}`}
-                      style={{ width: skillsInView ? `${skill.value}%` : '0%' }}
-                    />
-                  </div>
-                </div>
+          <div className="certs-ribbon" aria-label="15 verified certificates and badges">
+            <div className="certs-row certs-row--top">
+              {topCerts.map((cert, idx) => (
+                <button
+                  key={cert.id}
+                  type="button"
+                  className="cert-card cert-card--top"
+                  style={{ '--rot': `${certRotations[idx]}deg`, '--offset-y': `${idx % 2 === 0 ? 0 : 22}px` }}
+                  onClick={() => openLightbox(certGallery, idx, 'Verified Certificates')}
+                  title={`${cert.title} — ${cert.issuer} (${cert.date})`}
+                  aria-label={`Inspect ${cert.title} certificate from ${cert.issuer}`}
+                >
+                  <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} />
+                  <span className="cert-card__tooltip">{cert.title}</span>
+                </button>
               ))}
             </div>
-          </div>
 
-          {/* English Language Proficiency Column */}
-          <div className="skills-chart-column">
-            <h3 className="chart-column-title">ENGLISH LANGUAGE PROFICIENCY</h3>
-            <div className="chart-axis-header">
-              <span className="axis-label-item">A1</span>
-              <span className="axis-label-item">A2</span>
-              <span className="axis-label-item">B1</span>
-              <span className="axis-label-item">B2</span>
-              <span className="axis-label-item">C1</span>
-              <span className="axis-label-item">C2</span>
-            </div>
-            <div className="chart-bars-list">
-              {englishSkillsData.map((skill, idx) => (
-                <div key={idx} className="bar-item-row">
-                  <div className="bar-item-meta">
-                    <span className="bar-item-name">{skill.name}</span>
-                    <span className="bar-item-value">{skill.level}</span>
-                  </div>
-                  <div className="bar-track-bg">
-                    <div
-                      className={`bar-fill-line ${skill.gradient}`}
-                      style={{ width: skillsInView ? `${skill.value}%` : '0%' }}
-                    />
-                  </div>
-                </div>
-              ))}
+            <div className="certs-row certs-row--bottom">
+              {bottomCerts.map((cert, idx) => {
+                const globalIdx = idx + 8;
+                return (
+                  <button
+                    key={cert.id}
+                    type="button"
+                    className="cert-card cert-card--bottom"
+                    style={{ '--rot': `${certRotations[globalIdx]}deg`, '--offset-y': `${idx % 2 === 0 ? 18 : -4}px` }}
+                    onClick={() => openLightbox(certGallery, globalIdx, 'Verified Certificates')}
+                    title={`${cert.title} — ${cert.issuer} (${cert.date})`}
+                    aria-label={`Inspect ${cert.title} certificate from ${cert.issuer}`}
+                  >
+                    <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} />
+                    <span className="cert-card__tooltip">{cert.title}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
-        </div>
-      </section>
 
-      {/* Life at AUPP */}
-      <section ref={auppRef} className={`education-background-section reveal ${auppInView ? 'in-view' : ''}`}>
-        <div className="row flex-align-center">
-          <div className="col-text block-text-col">
-            <span className="badge-category">Campus Experience</span>
-            <h2>Life at AUPP</h2>
-            <h4 className="edu-school">American University of Phnom Penh</h4>
-            <p className="description-text" style={{ marginTop: '16px' }}>
-              Being part of AUPP has exposed me to rigorous American-standard software engineering curricula, collaborative team projects, and international academic standards.
-              <br /><br />
-              Beyond classroom learning, campus life at AUPP provided opportunities to participate in tech hackathons, lead student clubs, and engage in peer tutoring in computer science concepts.
-            </p>
-          </div>
-          <div className="col-image half-section-gallery">
-            <AboutSlideshow images={auppGallery} title="Life at AUPP" onPhotoClick={(idx) => openLightbox(auppGallery, idx)} />
-          </div>
-        </div>
-      </section>
+          <div className="certs-verify-wrap">
+            <button
+              type="button"
+              className="certs-verify-toggle"
+              onClick={() => setShowVerifyLinks((prev) => !prev)}
+              aria-expanded={showVerifyLinks}
+            >
+              {showVerifyLinks ? 'Hide Coursera verification links −' : `Verify ${verifiableCerts.length} Coursera credentials →`}
+            </button>
 
-      {/* Life at IFL */}
-      <section ref={iflRef} className={`education-background-section dark-section reveal ${iflInView ? 'in-view' : ''}`}>
-        <div className="row reverse-row flex-align-center">
-          <div className="col-text block-text-col">
-            <span className="badge-category">Campus Experience</span>
-            <h2>Life at IFL</h2>
-            <h4 className="edu-school">Institute of Foreign Languages</h4>
-            <p className="description-text" style={{ marginTop: '16px' }}>
-              At IFL, I immersed myself in the art of pedagogy, linguistics, and cross-cultural communication. The vibrant community at IFL fostered my passion for public speaking, teaching methodology, and educational leadership.
-            </p>
-          </div>
-          <div className="col-image half-section-gallery">
-            <AboutSlideshow images={iflGallery} title="Life at IFL" onPhotoClick={(idx) => openLightbox(iflGallery, idx)} />
+            {showVerifyLinks && (
+              <ul className="certs-verify-list">
+                {verifiableCerts.map((cert) => (
+                  <li key={cert.id}>
+                    <a
+                      href={cert.verifyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="certs-verify-link"
+                    >
+                      <span>{cert.title}</span>
+                      <span className="certs-verify-meta">
+                        {cert.issuer} · {cert.date}
+                        <ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" />
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Random Facts Section */}
-      <section ref={factsRef} className={`random-facts-section reveal ${factsInView ? 'in-view' : ''}`}>
-        <div className="row reverse-row flex-align-center">
-          <div className="col-text facts-col">
-            <h2>Random facts</h2>
-            <ul className="facts-list">
-              <li>My code works... until someone watches me demo it.</li>
-              <li>Some of my best ideas come late at night when I should probably be sleeping.</li>
-              <li>Professional bug creator... and bug fixer.</li>
-              <li>My code runs on caffeine and questionable life choices.</li>
-              <li>I'm convinced that 90% of my job is googling error messages.</li>
-              <li>I trust console.log() more than my own eyes.</li>
-              <li>Always saying yes to spontaneous adventures.</li>
-            </ul>
-          </div>
-          <div className="col-image align-center">
-            <img
-              src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&auto=format&fit=crop&q=80"
-              alt="My workspace setup"
-              className="facts-illustration"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Certifications Section */}
-      <section ref={certRef} className={`certifications-section dark-section reveal ${certInView ? 'in-view' : ''}`}>
-        <div className="row row-full">
-          <h2 className="section-title-center">Certifications</h2>
-          <p className="section-subtitle-center">
-            Continuously expanding my knowledge, mastering engineering tools, and validating skills through industry-recognized certifications.
-          </p>
-          <div className="certs-grid">
-            {certifications.map((cert, idx) => (
-              <div key={idx} className="cert-card" onClick={() => openLightbox([cert.img], 0)}>
-                <div className="cert-img-wrapper">
-                  <img src={cert.img} alt={cert.title} loading="lazy" className="cert-img" />
-                  <div className="cert-overlay">
-                    <span>View Certificate</span>
-                  </div>
-                </div>
-                <div className="cert-details-card">
-                  <h3>{cert.title}</h3>
-                  <span className="cert-issuer">{cert.issuer}</span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Future Vision Section */}
-      <section ref={visionRef} className={`future-vision-section reveal ${visionInView ? 'in-view' : ''}`}>
-        <div className="row flex-align-center">
-          <div className="col-text block-text-col">
-            <h2>Future Vision</h2>
-            <p className="description-text">
-              I've always believed that the right opportunity — a word learned, a door opened, a connection made — can change someone's entire trajectory. Growing up in Cambodia, I watched brilliant people stay quiet not because they had nothing to say, but because the language felt like a wall they couldn't climb alone.
-              <br /><br />
-              So here's a thought I keep coming back to: <em>what if that wall could become a bridge?</em> Not built by textbooks or lecture halls, but by people — learning together, stumbling together, slowly getting there together.
-              <br /><br />
-              I'm a software developer who studies language. Or maybe I'm a language person who builds software. Either way, there's something quietly brewing at the intersection of the two. Consider this a soft spoiler.
-            </p>
-          </div>
-          <div className="col-image align-center">
-            <img
-              src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=600&auto=format&fit=crop&q=80"
-              alt="Future Vision"
-              className="facts-illustration"
-            />
-          </div>
-        </div>
-      </section>
-
-      {/* Lightbox Modal */}
-      {lightboxOpen && (
+      {lightboxState && (
         <Lightbox
-          images={lightboxImages}
-          currentIndex={lightboxIndex}
-          onClose={() => setLightboxOpen(false)}
-          onNavigate={(newIdx) => setLightboxIndex(newIdx)}
+          images={lightboxState.images}
+          initialIndex={lightboxState.initialIndex}
+          title={lightboxState.title}
+          onClose={() => setLightboxState(null)}
         />
       )}
     </div>

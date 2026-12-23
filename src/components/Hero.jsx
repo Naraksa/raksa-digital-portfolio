@@ -1,350 +1,512 @@
-import { useState, useRef, useCallback, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { portfolioData } from '../data/portfolioData.js';
-import { useInView } from '../hooks/useInView.js';
-import TelegramModal from './TelegramModal.jsx';
+import Lightbox from './Lightbox.jsx';
+
+import imgPortrait from '../assets/orbital/hero-portrait.png';
+import imgCodec from '../assets/orbital/hero-codec.png';
+import imgWanderlyPitch from '../assets/orbital/wanderly-pitch-gouache.png';
+import imgWanderlyCert from '../assets/orbital/wanderly-aim-cert.jpg';
+import imgWanderlyStudio from '../assets/orbital/wanderly-studio.png';
+import imgEngitalizeLogo from '../assets/orbital/engitalize-logo.png';
+import imgEngitalizeQr from '../assets/orbital/engitalize-qr.png';
+import imgSkyline from '../assets/orbital/skyline-haze.png';
+import imgUxSketch from '../assets/orbital/ux-sketch-collage.png';
+import imgAuppLab from '../assets/orbital/aupp-lab.jpg';
+import imgIflAward from '../assets/orbital/ifl-award-portrait.jpg';
+import imgUnitour from '../assets/orbital/unitour-gouache.png';
+
+import svgArrowSignal from '../assets/orbital/arrow-signal.svg';
+import svgArrowInk from '../assets/orbital/arrow-ink.svg';
+import svgNebulaMineral from '../assets/orbital/nebula-mineral.svg';
+import svgNebulaOrange from '../assets/orbital/nebula-orange.svg';
+import svgOrbitalArcsHero from '../assets/orbital/orbital-arcs-hero.svg';
+import svgOrbitalArcsEng from '../assets/orbital/orbital-arcs-engitalize.svg';
+import svgMvpOrbitArcs from '../assets/orbital/mvp-orbit-arcs.svg';
+import svgMiniEdgeArc from '../assets/orbital/mini-edge-arc.svg';
+import svgMiniCnnMotif from '../assets/orbital/mini-cnn-motif.svg';
+import svgDiagonalWash from '../assets/orbital/diagonal-stone-wash.svg';
+import svgScatterR2 from '../assets/orbital/scatter-r2.svg';
+import svgVennLeft from '../assets/orbital/venn-left.svg';
+import svgVennRight from '../assets/orbital/venn-right.svg';
+
 import '../styles/Hero.css';
 
-const EDGE_THRESHOLD = 0.12; // Outer 12% of screen triggers swap hint
-const MAX_TILT_X = 4;        // Soft 4deg vertical tilt
-const MAX_TILT_Y = 6;        // Soft 6deg horizontal tilt
+const wanderlyGallery = [
+  { src: imgWanderlyPitch, alt: 'Wanderly — FirstWave AI in Motion stage pitch (editorial gouache vignette)' },
+  { src: imgWanderlyCert, alt: 'WanderlyKH — Certificate of Completion, FirstWave AI in Motion 2026' },
+  { src: imgWanderlyStudio, alt: 'Wanderly — Behind-the-scenes studio shoot' }
+];
 
-export default function Hero({ major = 'software', onSwap }) {
-  const [heroMajor, setHeroMajor] = useState(major);
-  const [isSwapping, setIsSwapping] = useState(false);
-  const [showTelegramQR, setShowTelegramQR] = useState(false);
-  const sectionRef = useRef(null);
-  const containerRef = useRef(null);
-  const leftHintRef = useRef(null);
-  const rightHintRef = useRef(null);
-  const swapTimerRef = useRef(null);
-  const endSwapTimerRef = useRef(null);
+const dualDegreeGallery = [
+  { src: imgAuppLab, alt: 'AUPP Software Development — classroom coding session' },
+  { src: imgIflAward, alt: 'IFL, RUPP — 2nd Most Outstanding Student Excellence Award (AY 2025–26)' }
+];
 
-  const [featuredRef, featuredInView] = useInView(0.1);
+const closingGallery = [
+  { src: imgUnitour, alt: 'Digital Connect University Tour auditorium (editorial gouache vignette)' }
+];
 
-  const activeMajor = onSwap ? major : heroMajor;
-  const activeData = portfolioData[activeMajor] || portfolioData.software;
-  const { bio, projects } = activeData;
-  const { name, title, subtitle, avatarUrl, roles, gallery } = bio;
-
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [activePhotoIdx, setActivePhotoIdx] = useState(0);
-
-  const rolesList = roles && roles.length > 0 ? roles : [title];
-  const photoList = gallery && gallery.length > 0 ? gallery : [avatarUrl];
-
-  // Auto-rotate role text
-  useEffect(() => {
-    const list = roles && roles.length > 0 ? roles : [title];
-    if (list.length <= 1) return;
-    const interval = setInterval(() => {
-      setRoleIndex((prev) => (prev + 1) % list.length);
-    }, 2800);
-    return () => clearInterval(interval);
-  }, [roles, title]);
+export default function Hero() {
+  const [lightboxState, setLightboxState] = useState(null);
+  const heroRef = useRef(null);
+  const parallaxRef = useRef({ x: 0, y: 0 });
+  const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return undefined;
+
+    let rafId = null;
+    const handleMove = (e) => {
+      if (!heroRef.current) return;
+      const rect = heroRef.current.getBoundingClientRect();
+      if (e.clientY > rect.bottom + 120) return;
+      const nx = (e.clientX / rect.width - 0.5) * 2;
+      const ny = (e.clientY / Math.max(rect.height, 1) - 0.5) * 2;
+      parallaxRef.current = { x: nx, y: ny };
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(() => {
+          setOffset({ x: parallaxRef.current.x, y: parallaxRef.current.y });
+          rafId = null;
+        });
+      }
+    };
+
+    window.addEventListener('pointermove', handleMove, { passive: true });
     return () => {
-      if (swapTimerRef.current) clearTimeout(swapTimerRef.current);
-      if (endSwapTimerRef.current) clearTimeout(endSwapTimerRef.current);
+      window.removeEventListener('pointermove', handleMove);
+      if (rafId) window.cancelAnimationFrame(rafId);
     };
   }, []);
 
-  // ─── Subtle Gentle 3D Tilt ──────────────────────────────────────────────
-  const handleMouseMove = useCallback((e) => {
-    if (isSwapping) return;
-    const section = sectionRef.current;
-    const container = containerRef.current;
-    if (!section || !container) return;
-
-    const sectionRect = section.getBoundingClientRect();
-    const xRatio = (e.clientX - sectionRect.left) / sectionRect.width;
-    const yRatio = (e.clientY - sectionRect.top) / sectionRect.height;
-
-    // Gentle 3D tilt
-    const rotateX = ((yRatio - 0.5) * -MAX_TILT_X).toFixed(2);
-    const rotateY = ((xRatio - 0.5) * MAX_TILT_Y).toFixed(2);
-
-    container.style.transition = 'transform 0.12s ease-out';
-    container.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-
-    // Edge hint trigger (outer 12% of hero section)
-    const leftZone  = xRatio < EDGE_THRESHOLD;
-    const rightZone = xRatio > 1 - EDGE_THRESHOLD;
-
-    if (leftHintRef.current)  leftHintRef.current.classList.toggle('visible', leftZone);
-    if (rightHintRef.current) rightHintRef.current.classList.toggle('visible', rightZone);
-  }, [isSwapping]);
-
-  const handleMouseLeave = useCallback(() => {
-    if (isSwapping) return;
-    const container = containerRef.current;
-    if (container) {
-      container.style.transition = 'transform 0.5s ease-out, opacity 0.3s ease';
-      container.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-      container.style.opacity = '1';
-    }
-    if (leftHintRef.current)  leftHintRef.current.classList.remove('visible');
-    if (rightHintRef.current) rightHintRef.current.classList.remove('visible');
-  }, [isSwapping]);
-
-  const handleNextPhoto = (e) => {
-    e.stopPropagation();
-    if (photoList.length <= 1) return;
-    setActivePhotoIdx((prev) => (prev + 1) % photoList.length);
+  const openLightbox = (images, initialIndex, title) => {
+    setLightboxState({ images, initialIndex, title });
   };
 
-  // ─── Silky Smooth 60fps 3D Card Flip Animation ─────────────────────────
-  const triggerSwap = useCallback(() => {
-    if (isSwapping) return;
-    setIsSwapping(true);
-
-    const container = containerRef.current;
-
-    // Phase 1: Rotate away to 90deg and fade out (220ms)
-    if (container) {
-      container.style.transition = 'transform 0.22s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.22s ease';
-      container.style.transform = 'perspective(1000px) rotateY(90deg) scale(0.95)';
-      container.style.opacity = '0';
-    }
-
-    // Phase 2: Swap content while invisible, then rotate back from -90deg to 0deg (280ms)
-    swapTimerRef.current = setTimeout(() => {
-      if (onSwap) {
-        onSwap();
-      } else {
-        setHeroMajor((prev) => (prev === 'software' ? 'english' : 'software'));
-      }
-
-      if (container) {
-        container.style.transition = 'none';
-        container.style.transform = 'perspective(1000px) rotateY(-90deg) scale(0.95)';
-        // Force reflow
-        void container.offsetWidth;
-        container.style.transition = 'transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.28s ease';
-        container.style.transform = 'perspective(1000px) rotateY(0deg) scale(1)';
-        container.style.opacity = '1';
-      }
-    }, 220);
-
-    endSwapTimerRef.current = setTimeout(() => {
-      setIsSwapping(false);
-    }, 520);
-  }, [isSwapping, onSwap]);
-
-  const handleClick = useCallback((e) => {
-    if (!sectionRef.current) return;
-    const rect = sectionRef.current.getBoundingClientRect();
-    const xRatio = (e.clientX - rect.left) / rect.width;
-    if (xRatio < EDGE_THRESHOLD || xRatio > 1 - EDGE_THRESHOLD) {
-      e.preventDefault();
-      triggerSwap();
-    }
-  }, [triggerSwap]);
-
   return (
-    <>
-      <section
-        id="hero"
-        className={`hero-section ${activeMajor === 'english' ? 'hero-theme-english' : 'hero-theme-software'}`}
-        ref={sectionRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        onClick={handleClick}
-        aria-label="Hero section — gentle 3D tilt, hover outer edges to switch degree profile"
-      >
-        {/* Deep ambient background aura */}
-        <div className="hero-bg" aria-hidden="true" />
+    <div className="orbital-home">
+      {/* ─── Stage 1: Orbital Hero (Deep Ink) ──────────────────────────── */}
+      <section ref={heroRef} className="stage stage--ink stage-hero" aria-labelledby="hero-heading">
+        <div className="stage-inner stage-hero__inner">
+          {/* Ambient Nebulae & Orbital Arcs */}
+          <div
+            className="hero-nebula hero-nebula--mineral"
+            aria-hidden="true"
+            style={{ transform: `translate3d(${offset.x * -10}px, ${offset.y * -8}px, 0)` }}
+          >
+            <img src={svgNebulaMineral} alt="" className="hero-svg-fill" />
+          </div>
+          <div
+            className="hero-nebula hero-nebula--orange"
+            aria-hidden="true"
+            style={{ transform: `translate3d(${offset.x * 12}px, ${offset.y * 10}px, 0)` }}
+          >
+            <img src={svgNebulaOrange} alt="" className="hero-svg-fill" />
+          </div>
+          <div
+            className="hero-orbital-arcs"
+            aria-hidden="true"
+            style={{ transform: `translate3d(${offset.x * 5}px, ${offset.y * 4}px, 0)` }}
+          >
+            <img src={svgOrbitalArcsHero} alt="" className="hero-svg-fill" />
+          </div>
 
-        {/* Top Center Profile Pill */}
-        <div
-          className="top-profile-pill"
-          onClick={(e) => { e.stopPropagation(); triggerSwap(); }}
-          title="Click to switch degree profile"
-        >
-          <span className="pill-dot" />
-          <span className="pill-title">
-            {activeMajor === 'software' ? 'Software Development' : 'English Education (TESL)'}
-          </span>
-          <span className="pill-divider">|</span>
-          <span className="pill-hint">Click edge to switch degree</span>
-        </div>
+          {/* Left Editorial Statement */}
+          <div className="hero-copy">
+            <h1 id="hero-heading" className="hero-title">
+              <span className="hero-title__line hero-title__line--curious">Curious</span>
+              <span className="hero-title__line hero-title__line--nature">by nature.</span>
+              <span className="hero-title__line hero-title__line--building">Building by intention.</span>
+            </h1>
 
-        {/* Left Vertical Edge Swap Indicator (Fixed to outer left screen edge) */}
-        <div
-          ref={leftHintRef}
-          className="edge-hint edge-hint--left"
-          onClick={(e) => { e.stopPropagation(); triggerSwap(); }}
-          title="Click to swap profile"
-        >
-          <span className="edge-arrow">‹</span>
-          <span className="edge-text">SWAP PROFILE</span>
-        </div>
+            <p className="hero-bio">
+              Raksa — Fourth-year Software Development major at AUPP (AMT scholar), third-year
+              English major at IFL (RUPP). Building practical web tools, exploring UX &amp; ML,
+              and working with youth tech communities in Cambodia.
+            </p>
 
-        {/* Right Vertical Edge Swap Indicator (Fixed to outer right screen edge) */}
-        <div
-          ref={rightHintRef}
-          className="edge-hint edge-hint--right"
-          onClick={(e) => { e.stopPropagation(); triggerSwap(); }}
-          title="Click to swap profile"
-        >
-          <span className="edge-arrow">›</span>
-          <span className="edge-text">SWAP PROFILE</span>
-        </div>
-
-        {/* Hero Content Container */}
-        <div ref={containerRef} className="hero-container">
-          <div className="hero-grid">
-            {/* Text Column */}
-            <div className="hero-text-col">
-              <h1 className="hero-name-heading">{name}</h1>
-
-              <div className="dynamic-role-wrapper" aria-live="polite">
-                <span key={roleIndex} className="dynamic-role">
-                  {rolesList[roleIndex]}
-                </span>
-                <span className="typing-cursor">|</span>
-              </div>
-
-              <p className="hero-subtitle">{subtitle}</p>
-              <p className="hero-tagline-uppercase">BUILD. LEAD. LEARN.</p>
-
-              <div className="hero-actions">
-                <div className="hero-actions-row">
-                  <Link to="/projects" className="btn btn-primary glow-btn">
-                    Explore Featured Work
-                  </Link>
-                  <Link to="/contact" className="btn btn-secondary">
-                    Get In Touch
-                  </Link>
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-telegram-pill"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setShowTelegramQR(true);
-                  }}
-                  title="Scan Telegram QR Code"
-                >
-                  <svg className="telegram-btn-svg" viewBox="0 0 24 24" fill="currentColor" width="16" height="16">
-                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.8 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.19-.08-.05-.19-.02-.27 0-.12.03-1.99 1.27-5.62 3.72-.53.36-1.01.54-1.44.53-.47-.01-1.38-.27-2.05-.49-.83-.27-1.48-.42-1.42-.88.03-.24.37-.49 1.02-.75 3.99-1.74 6.66-2.88 8.01-3.44 3.81-1.58 4.6-1.86 5.12-1.87.11 0 .37.03.54.17.14.12.18.28.2.45-.02.07-.02.21-.04.37z" />
-                  </svg>
-                  <span>Telegram QR</span>
-                </button>
-              </div>
-
-              <div className="hero-meta">
-                <span className="meta-item">Phnom Penh, Cambodia</span>
-                <span className="meta-dot">•</span>
-                <span className="meta-item">Dual-Degree Undergraduate</span>
-              </div>
-            </div>
-
-            {/* Visual Column */}
-            <div className="hero-visual-col">
-              <div className="photo-card-stack" onClick={handleNextPhoto} title="Click to shift picture card">
-                {photoList.map((imgSrc, idx) => {
-                  const depth = (idx - activePhotoIdx + photoList.length) % photoList.length;
-                  return (
-                    <div
-                      key={idx}
-                      className={`photo-card photo-card--depth-${depth}`}
-                      style={{ zIndex: photoList.length - depth }}
-                    >
-                      <div className="card-image-wrapper">
-                        <img src={imgSrc} alt={`${name} gallery ${idx + 1}`} className="stack-image" />
-                        <div className="card-overlay-gradient" />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-              <p className="stack-hint">Click photo to shuffle</p>
+            <div className="hero-actions">
+              <a href="#dual-degree-stage" className="btn-ci btn-ci--signal">
+                <span>Explore the orbit</span>
+                <img src={svgArrowSignal} alt="" width="15" height="15" aria-hidden="true" />
+              </a>
+              <Link to="/about" className="hero-notes-link">
+                or read the notes →
+              </Link>
             </div>
           </div>
-        </div>
 
-        {/* Floating PDF Resume Badge */}
-        <div className="floating-pdf-btn" title="Download Resume / Credentials">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-            <polyline points="14 2 14 8 20 8" />
-            <path d="M12 18v-6" />
-            <path d="M9 15l3 3 3-3" />
-          </svg>
-        </div>
+          {/* Right Orbital Cluster */}
+          <div className="hero-orbit-cluster">
+            <div className="hero-portrait-capsule">
+              <img
+                src={imgPortrait}
+                alt="Veasna Naraksa portrait"
+                className="hero-portrait-img"
+              />
+            </div>
 
-        {/* Telegram QR Code Modal */}
-        <TelegramModal isOpen={showTelegramQR} onClose={() => setShowTelegramQR(false)} />
+            <div className="hero-orb-build" aria-hidden="true">
+              <span>build</span>
+            </div>
+
+            <button
+              type="button"
+              className="hero-fragment-codec"
+              onClick={() => openLightbox([{ src: imgCodec, alt: 'CODE-C 2025 — Bamnang booth in Phnom Penh' }], 0, 'CODE-C 2025')}
+              aria-label="Inspect CODE-C 2025 photo"
+            >
+              <img src={imgCodec} alt="Candid booth moment at CODE-C 2025" />
+            </button>
+
+            <div className="hero-field-note">
+              <p className="hero-field-note__quote">- "My ideas are out of this world. My code, occasionally, isn't."</p>
+              <p className="hero-field-note__meta">AUPP Software Dev · IFL English</p>
+            </div>
+
+            <div className="hero-r2-note" aria-hidden="true">
+              <span className="hero-r2-note__val">R² ≈ -0.03</span>
+              <span className="hero-r2-note__sub">honest models</span>
+            </div>
+          </div>
+
+          {/* Bottom 5 Pillars */}
+          <nav className="hero-pillars" aria-label="Five content pillars">
+            <Link to="/projects" className="hero-pillar">build</Link>
+            <Link to="/about" className="hero-pillar">think</Link>
+            <Link to="/community" className="hero-pillar">connect</Link>
+            <Link to="/projects" className="hero-pillar">create</Link>
+            <Link to="/resume" className="hero-pillar">become</Link>
+          </nav>
+        </div>
       </section>
 
-      {/* Featured Work Section */}
-      <section id="featured-work" className="featured-work-section" ref={featuredRef}>
-        <div className="featured-container">
-          <div className={`featured-header ${featuredInView ? 'in-view' : ''}`}>
-            <h2 className="section-title">
-              Recent Work & <span className="highlight-text">Innovations</span>
-            </h2>
-            <p className="section-desc">
-              Here is a curated selection of recent projects showcasing my work in{' '}
-              {activeMajor === 'software'
-                ? 'intelligent software solutions, artificial intelligence, and web architecture'
-                : 'English language education, youth leadership, and digital content'}
-              .
+      {/* ─── Stage 1A: Dual-Degree Venn (Archive Paper) ────────────────── */}
+      <section id="dual-degree-stage" className="stage stage--paper stage-venn" aria-label="Dual degree background">
+        <div className="stage-inner stage-venn__inner">
+          <img src={svgVennLeft} alt="" className="venn-circle venn-circle--left" aria-hidden="true" />
+          <img src={svgVennRight} alt="" className="venn-circle venn-circle--right" aria-hidden="true" />
+
+          <div className="venn-label venn-label--left">
+            <h3 className="venn-label__title">
+              B.S. Software
+              <br />
+              Development
+            </h3>
+            <p className="venn-label__sub">
+              AUPP · Year 4
+              <br />
+              AMT Full-Ride
             </p>
           </div>
 
-          <div className="featured-grid">
-            {(projects || []).slice(0, 4).map((project, idx) => (
-              <div key={project.id || idx} className={`featured-card ${featuredInView ? 'in-view' : ''}`}>
-                <div className="featured-card-image-wrap">
-                  <img src={project.image} alt={project.title} className="featured-card-img" />
-                  <div className="featured-card-overlay" />
-                  <span className="featured-card-category">{project.category || 'Featured'}</span>
-                </div>
-                <div className="featured-card-body">
-                  <h3 className="featured-card-title">{project.title}</h3>
-                  <p className="featured-card-desc">{project.description}</p>
-                  {project.tags && (
-                    <div className="featured-tags">
-                      {project.tags.slice(0, 4).map((tag, tIdx) => (
-                        <span key={tIdx} className="tag-pill">{tag}</span>
-                      ))}
-                    </div>
-                  )}
-                  <div className="featured-card-links">
-                    {project.isLive === false ? (
-                      <a href={project.githubLink || project.link} target="_blank" rel="noopener noreferrer" className="card-link repo-only-link">
-                        Repository Only ↗
-                      </a>
-                    ) : (
-                      <>
-                        {project.link && (
-                          <a href={project.link} target="_blank" rel="noopener noreferrer" className="card-link primary-link">
-                            Live Demo ↗
-                          </a>
-                        )}
-                        {project.githubLink && (
-                          <a href={project.githubLink} target="_blank" rel="noopener noreferrer" className="card-link github-link">
-                            GitHub
-                          </a>
-                        )}
-                      </>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
+          <blockquote className="venn-quote">
+            “Software explains how systems behave. Language explains how people make sense of them.”
+          </blockquote>
+
+          <div className="venn-label venn-label--right">
+            <h3 className="venn-label__title">
+              B.A. in
+              <br />
+              English
+            </h3>
+            <p className="venn-label__sub">
+              IFL, RUPP
+              <br />
+              Year 3
+            </p>
           </div>
 
-          <div className={`featured-footer ${featuredInView ? 'in-view' : ''}`}>
-            <Link to="/projects" className="btn btn-primary">
-              View All Projects ({projects ? projects.length : 0})
-            </Link>
+          <button
+            type="button"
+            className="venn-photo venn-photo--aupp"
+            onClick={() => openLightbox(dualDegreeGallery, 0, 'Dual Degree Life')}
+            aria-label="Enlarge AUPP coding lab photo"
+          >
+            <img src={imgAuppLab} alt="AUPP students working on laptops in lab" />
+          </button>
+
+          <button
+            type="button"
+            className="venn-photo venn-photo--ifl"
+            onClick={() => openLightbox(dualDegreeGallery, 1, 'Dual Degree Life')}
+            aria-label="Enlarge IFL Excellence Award portrait"
+          >
+            <img src={imgIflAward} alt="Raksa holding the IFL Excellence Award certificate" />
+          </button>
+        </div>
+      </section>
+
+      {/* ─── Stage 1B: Wanderly Spotlight (Warm Stone) ─────────────────── */}
+      <section id="wanderly-stage" className="stage stage--stone stage-wanderly" aria-labelledby="wanderly-heading">
+        <div className="stage-inner stage-wanderly__inner">
+          <div className="wanderly-copy">
+            <h2 id="wanderly-heading" className="wanderly-title">Wanderly</h2>
+            <p className="wanderly-desc">
+              Travel &amp; discovery startup built across an 8-week accelerator and 3+ month sprint
+              — owning frontend design, usability flows, ideation, and pitch videography.
+            </p>
+          </div>
+
+          <div className="wanderly-collage">
+            <button
+              type="button"
+              className="plate plate--pitch"
+              onClick={() => openLightbox(wanderlyGallery, 0, 'Wanderly × FirstWave AIM')}
+              aria-label="Enlarge Wanderly FirstWave pitch illustration"
+            >
+              <img src={imgWanderlyPitch} alt="Wanderly founders pitching on stage at FirstWave AI in Motion" />
+            </button>
+            <button
+              type="button"
+              className="plate plate--cert"
+              onClick={() => openLightbox(wanderlyGallery, 1, 'Wanderly × FirstWave AIM')}
+              aria-label="Enlarge WanderlyKH Certificate of Completion"
+            >
+              <img src={imgWanderlyCert} alt="Framed WanderlyKH certificate from FirstWave AI in Motion" />
+            </button>
+            <button
+              type="button"
+              className="plate plate--studio"
+              onClick={() => openLightbox(wanderlyGallery, 2, 'Wanderly × FirstWave AIM')}
+              aria-label="Enlarge Wanderly studio shoot photo"
+            >
+              <img src={imgWanderlyStudio} alt="Behind-the-scenes Wanderly studio portrait" />
+            </button>
           </div>
         </div>
       </section>
-    </>
+
+      {/* ─── Stage 2: Engitalize Horizon (Archive Paper) ───────────────── */}
+      <section className="stage stage--paper stage-engitalize" aria-labelledby="engitalize-heading">
+        <div className="stage-inner stage-engitalize__inner">
+          {/* Left Product Specimen Plate */}
+          <div className="eng-plate">
+            <img src={svgOrbitalArcsEng} alt="" className="eng-plate__arcs" aria-hidden="true" />
+            <div className="eng-plate__logo-wrap">
+              <img src={imgEngitalizeLogo} alt="Engitalize" className="eng-plate__logo" />
+            </div>
+            <p className="eng-plate__sub">Assessments · Quizzes · Flashcards · Resources</p>
+            <div className="eng-plate__rule" aria-hidden="true" />
+            <p className="eng-plate__note">
+              Built lean first — shipping core study tools before marketplace scope.
+            </p>
+
+            <a
+              href="https://engitalize.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="eng-qr-card"
+              aria-label="Open Engitalize live MVP"
+            >
+              <div className="eng-qr-card__img-wrap">
+                <img src={imgEngitalizeQr} alt="QR code for engitalize.vercel.app" />
+              </div>
+              <span className="eng-qr-card__caption">SCAN · LIVE MVP</span>
+            </a>
+          </div>
+
+          {/* Straddling Display Heading + Orbit */}
+          <h2 id="engitalize-heading" className="eng-title">Engitalize</h2>
+
+          <div className="eng-copy">
+            <p className="eng-desc">
+              An English-learning ecosystem concept for Cambodia — deliberately starting as a lean,
+              functional MVP rather than prematurely building everything at once.
+            </p>
+            <a
+              href="https://engitalize.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="eng-live-link"
+            >
+              engitalize.vercel.app ↗
+            </a>
+          </div>
+
+          <div className="eng-orbit">
+            <img src={svgMvpOrbitArcs} alt="" className="eng-orbit__svg" aria-hidden="true" />
+            <span className="eng-pill eng-pill--assessments">Assessments</span>
+            <span className="eng-pill eng-pill--quizzes">Quizzes</span>
+            <span className="eng-pill eng-pill--flashcards">Flashcards</span>
+            <span className="eng-pill eng-pill--resources">Resources</span>
+            <span className="eng-pill eng-pill--later">Tutor Marketplace · later</span>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── Stage 2B: eTutorio & Traffic Sign Classifier (Deep Ink) ───── */}
+      <section className="stage stage--ink stage-dual-builds" aria-label="eTutorio and Traffic Sign Classifier">
+        <div className="stage-inner stage-dual-builds__inner">
+          <div className="dual-divider" aria-hidden="true" />
+
+          {/* Left: eTutorio */}
+          <article className="dual-col dual-col--etutorio">
+            <h2 className="dual-title dual-title--etutorio">eTutorio</h2>
+            <p className="dual-desc">
+              Home tutoring management platform deployed directly on Cloudflare Workers edge
+              runtime — lightweight scheduling and routing with zero traditional server overhead.
+            </p>
+
+            <div className="mini-edge-diagram" role="img" aria-label="Edge architecture flow from Browser to Edge Worker to Sessions">
+              <img src={svgMiniEdgeArc} alt="" className="mini-edge-diagram__svg" />
+              <span className="edge-label edge-label--browser">Browser</span>
+              <span className="edge-label edge-label--worker">Edge Worker</span>
+              <span className="edge-label edge-label--sessions">Sessions</span>
+            </div>
+
+            <a
+              href="https://etutorio.tutor-kh.workers.dev/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dual-link"
+            >
+              etutorio.tutor-kh.workers.dev →
+            </a>
+          </article>
+
+          {/* Right: Traffic Sign Classifier */}
+          <article className="dual-col dual-col--traffic">
+            <h2 className="dual-title dual-title--traffic">Traffic Sign Classifier</h2>
+            <p className="dual-desc">
+              Convolutional neural network trained to classify road signs from images and deployed
+              as an interactive inference web app on Hugging Face Spaces.
+            </p>
+
+            <div className="mini-cnn-diagram" role="img" aria-label="CNN road-sign inference motif with illustrative STOP, YIELD, and LIMIT confidence bars">
+              <img src={svgMiniCnnMotif} alt="" className="mini-cnn-diagram__svg" />
+              <span className="cnn-label cnn-label--stop">STOP 0.96</span>
+              <span className="cnn-label cnn-label--yield">YIELD 0.03</span>
+              <span className="cnn-label cnn-label--limit">LIMIT 0.01</span>
+            </div>
+
+            <a
+              href="https://huggingface.co/spaces/sasasainsacnenow/traffic-sign-detector"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="dual-link"
+            >
+              Hugging Face Live →
+            </a>
+          </article>
+        </div>
+      </section>
+
+      {/* ─── Stage 3: Diagonal Tension (Polluted Air & AUPP SIS) ──────── */}
+      <section className="stage stage--paper stage-diagonal" aria-label="Polluted Air Detector and AUPP SIS Redesign">
+        <div className="stage-inner stage-diagonal__inner">
+          <img src={svgDiagonalWash} alt="" className="diagonal-wash" aria-hidden="true" />
+
+          {/* Left: Polluted Air Detector */}
+          <article className="diag-air">
+            <div className="diag-air__photo">
+              <img src={imgSkyline} alt="Phnom Penh skyline at dusk over the Mekong river" />
+            </div>
+            <h2 className="diag-air__title">Polluted Air Detector</h2>
+            <div className="diag-air__scatter">
+              <img src={svgScatterR2} alt="Linear regression scatter plot showing R-squared approximately minus 0.03" />
+              <span className="diag-air__scatter-label">linear regression · R² ≈ -0.03</span>
+            </div>
+            <p className="diag-air__desc">
+              Phnom Penh PM2.5/PM10 7-day forecast in Python &amp; Flask. The first linear model
+              returned R² ≈ -0.03 — kept visible as an honest lesson in seasonal noise and
+              evaluation.
+            </p>
+            <a
+              href="https://github.com/Naraksa/Pollutedairpoject"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="diag-air__link"
+            >
+              View repository ↗
+            </a>
+          </article>
+
+          {/* Right: AUPP SIS Redesign */}
+          <article className="diag-sis">
+            <div className="diag-sis__collage">
+              <div className="diag-sis__photo">
+                <img src={imgUxSketch} alt="Hand-drawn wireframe sketches for the AUPP SIS redesign" />
+              </div>
+              <div className="sis-slip sis-slip--light">
+                <h3>Student Interviews</h3>
+                <p>Where enrollment &amp; grade tracking frustrate real students.</p>
+              </div>
+              <div className="sis-slip sis-slip--dark">
+                <h3>Redesigned SIS</h3>
+                <p>Clearer hierarchy, fewer dead ends, humane usability.</p>
+              </div>
+            </div>
+            <h2 className="diag-sis__title">AUPP Student Information System</h2>
+            <p className="diag-sis__desc">
+              UX research, personas, and interface redesign — starting from human frustration
+              before writing code.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      {/* ─── Stage 4: Typographic River (Archive Works) ────────────────── */}
+      <section className="stage stage--ink stage-river" aria-label="More projects from the archive">
+        <div className="stage-inner stage-river__inner">
+          <p className="river-eyebrow">MORE FROM THE ARCHIVE · CLICK TO EXPLORE</p>
+
+          <a
+            href="https://khmer-literature-character-analysis.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="river-row river-row--khmer"
+          >
+            <span className="river-title river-title--italic">Khmer Living Archive</span>
+            <span className="river-meta">React · Vercel · Live →</span>
+          </a>
+
+          <a
+            href="https://english-mastermind.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="river-row river-row--mastermind"
+          >
+            <span className="river-title">English Mastermind</span>
+            <span className="river-meta">React · Quiz App · Live / Code →</span>
+          </a>
+        </div>
+      </section>
+
+      {/* ─── Stage 6: Quiet Closing (Archive Paper) ────────────────────── */}
+      <section className="stage stage--paper stage-closing" aria-labelledby="closing-heading">
+        <div className="stage-inner stage-closing__inner">
+          <div className="closing-copy">
+            <h2 id="closing-heading" className="closing-title">
+              <span className="closing-title__primary">Still figuring things out.</span>
+              <span className="closing-title__secondary">That’s kind of the point.</span>
+            </h2>
+
+            <Link to="/contact" className="btn-ci btn-ci--ink">
+              <span>Start a Conversation</span>
+              <img src={svgArrowInk} alt="" width="15" height="15" aria-hidden="true" />
+            </Link>
+          </div>
+
+          <button
+            type="button"
+            className="closing-vignette"
+            onClick={() => openLightbox(closingGallery, 0, 'University Tour')}
+            aria-label="Enlarge university tour gouache illustration"
+          >
+            <img src={imgUnitour} alt="Gouache illustration of a crowded university auditorium during a Digital Connect tour" />
+          </button>
+        </div>
+      </section>
+
+      {lightboxState && (
+        <Lightbox
+          images={lightboxState.images}
+          initialIndex={lightboxState.initialIndex}
+          title={lightboxState.title}
+          onClose={() => setLightboxState(null)}
+        />
+      )}
+    </div>
   );
 }

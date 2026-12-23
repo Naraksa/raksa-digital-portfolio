@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="560" height="620" viewBox="0 0 560 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Capsule Orbit Arc" clip-path="url(#clip0_0_55)">
+<path id="Vector" d="M508.323 267.977C536.135 425.706 451.98 572.386 320.358 595.594C188.736 618.803 59.4885 509.752 31.6765 352.023C3.86458 194.294 88.0196 47.6143 219.642 24.4058C351.264 1.19717 480.512 110.248 508.323 267.977Z" stroke="#F3F0E8" stroke-opacity="0.32"/>
+<path id="Vector_2" d="M484 184C486.209 184 488 182.209 488 180C488 177.791 486.209 176 484 176C481.791 176 480 177.791 480 180C480 182.209 481.791 184 484 184Z" fill="#E66A42"/>
+</g>
+<defs>
+<clipPath id="clip0_0_55">
+<rect width="560" height="620" fill="white"/>
+</clipPath>
+</defs>
+</svg>

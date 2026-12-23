@@ -1,0 +1,561 @@
+/* ==========================================================================
+   05 — Resume (Sculptural Dossier)
+   Exact editorial composition matching Figma node 27:140
+   Includes crisp 1-page A4/Letter @media print stylesheet
+   ========================================================================== */
+
+.resume-dossier {
+  width: 100%;
+  background: var(--ci-paper);
+  color: var(--ci-ink);
+  min-height: calc(100svh - 72px);
+}
+
+.resume-dossier-stage {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 72px 80px 96px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+/* ─── Left Sticky Sidebar ──────────────────────────────────────────────── */
+.resume-dossier-sidebar {
+  width: 240px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 100px;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.resume-sidebar-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 60px;
+  line-height: 0.98;
+  color: var(--ci-ink);
+}
+
+.resume-sidebar-name {
+  margin: 12px 0 0;
+  font-family: var(--font-tech);
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1.58;
+  color: var(--ci-mineral);
+}
+
+.resume-sidebar-note {
+  margin: 18px 0 0;
+  max-width: 210px;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ci-graphite);
+}
+
+.resume-print-btn {
+  margin-top: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--ci-ink);
+  color: var(--ci-on-dark);
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13.5px;
+  line-height: 1.6;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.resume-print-btn:hover {
+  background: var(--ci-ink-elevated);
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(32, 37, 33, 0.16);
+}
+
+.resume-print-btn:focus-visible {
+  outline: 2px solid var(--ci-orange);
+  outline-offset: 3px;
+}
+
+.resume-print-arrow {
+  width: 15px;
+  height: 15px;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.resume-print-btn:hover .resume-print-arrow {
+  transform: translateX(2px);
+}
+
+.resume-sidebar-links {
+  margin-top: 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  line-height: 1.7;
+  color: var(--ci-graphite);
+}
+
+.resume-sidebar-links a {
+  color: var(--ci-graphite);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.resume-sidebar-links a:hover {
+  color: var(--ci-ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Right Archival CV Sheet ──────────────────────────────────────────── */
+.cv-sheet {
+  flex: 1;
+  max-width: 1000px;
+  background: var(--ci-sheet);
+  border: 1px solid var(--ci-rule-light);
+  border-radius: 2px;
+  padding: 52px 56px;
+  box-shadow: 0 16px 36px rgba(31, 36, 31, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.cv-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1.5px solid var(--ci-ink);
+}
+
+.cv-header-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.cv-name {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.12;
+  letter-spacing: -0.008em;
+  color: var(--ci-ink);
+}
+
+.cv-subtitle {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 600;
+  font-size: 13px;
+  line-height: 1.58;
+  color: var(--ci-mineral);
+}
+
+.cv-header-contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--ci-graphite);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cv-header-contact a {
+  color: var(--ci-graphite);
+  text-decoration: none;
+}
+
+.cv-header-contact a:hover {
+  color: var(--ci-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cv-summary {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.62;
+  color: var(--ci-body);
+}
+
+.cv-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 580fr) minmax(240px, 272fr);
+  gap: 36px;
+  align-items: start;
+}
+
+/* ─── CV Left Column ───────────────────────────────────────────────────── */
+.cv-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.cv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cv-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cv-section-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 21px;
+  line-height: 1.15;
+  color: var(--ci-ink);
+}
+
+.cv-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--ci-rule-light);
+}
+
+.cv-entries {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cv-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  break-inside: avoid;
+}
+
+.cv-entry-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cv-entry-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--ci-ink);
+}
+
+.cv-entry-meta {
+  font-family: var(--font-tech);
+  font-size: 9.5px;
+  line-height: 1.3;
+  color: var(--ci-mineral);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.cv-bullet {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--ci-body);
+}
+
+/* ─── CV Right Column ──────────────────────────────────────────────────── */
+.cv-col-right {
+  border-left: 1px solid var(--ci-stone);
+  padding-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.cv-side-section {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  break-inside: avoid;
+}
+
+.cv-side-section--certs {
+  gap: 4px;
+}
+
+.cv-side-title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.15;
+  color: var(--ci-ink);
+}
+
+.cv-side-item {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.cv-side-item-title {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: 10.5px;
+  line-height: 14px;
+  color: var(--ci-ink);
+}
+
+.cv-side-item-desc {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 9.8px;
+  line-height: 13.5px;
+  color: var(--ci-graphite);
+}
+
+.cv-cert-line {
+  margin: 0;
+  font-family: var(--font-editorial);
+  font-weight: 400;
+  font-size: 9.5px;
+  line-height: 13.5px;
+  color: var(--ci-body);
+}
+
+/* ─── Responsive Breakpoints ───────────────────────────────────────────── */
+@media (max-width: 1180px) {
+  .resume-dossier-stage {
+    padding: 48px 32px 72px;
+    flex-direction: column;
+    gap: 36px;
+  }
+
+  .resume-dossier-sidebar {
+    position: static;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .resume-sidebar-note {
+    max-width: 420px;
+  }
+
+  .resume-sidebar-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    margin-top: 24px;
+  }
+
+  .cv-sheet {
+    width: 100%;
+    max-width: 100%;
+    padding: 40px 36px;
+  }
+}
+
+@media (max-width: 780px) {
+  .resume-dossier-stage {
+    padding: 36px 16px 56px;
+  }
+
+  .resume-sidebar-title {
+    font-size: 52px;
+  }
+
+  .cv-sheet {
+    padding: 26px 20px;
+  }
+
+  .cv-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .cv-header-contact {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .cv-columns {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .cv-col-right {
+    border-left: 0;
+    border-top: 1px solid var(--ci-stone);
+    padding-left: 0;
+    padding-top: 20px;
+  }
+}
+
+/* ─── 1-Page Print Stylesheet ──────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+
+  html,
+  body,
+  #root,
+  .resume-dossier {
+    background: #ffffff !important;
+    color: #202521 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .navbar,
+  .footer,
+  .skip-link,
+  .resume-dossier-sidebar {
+    display: none !important;
+  }
+
+  .resume-dossier-stage {
+    max-width: 100% !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+
+  .cv-sheet {
+    width: 100% !important;
+    max-width: 100% !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+
+  .cv-header {
+    padding-bottom: 10px !important;
+    gap: 12px !important;
+  }
+
+  .cv-name {
+    font-size: 22px !important;
+  }
+
+  .cv-subtitle {
+    font-size: 11px !important;
+  }
+
+  .cv-header-contact {
+    font-size: 8.5px !important;
+    gap: 2px !important;
+  }
+
+  .cv-summary {
+    font-size: 9.8px !important;
+    line-height: 1.45 !important;
+  }
+
+  .cv-columns {
+    grid-template-columns: 65% 35% !important;
+    gap: 18px !important;
+  }
+
+  .cv-col-left {
+    gap: 12px !important;
+  }
+
+  .cv-section {
+    gap: 7px !important;
+  }
+
+  .cv-section-title {
+    font-size: 16px !important;
+  }
+
+  .cv-entries {
+    gap: 7px !important;
+  }
+
+  .cv-entry-title {
+    font-size: 9.8px !important;
+  }
+
+  .cv-entry-meta {
+    font-size: 8px !important;
+  }
+
+  .cv-bullet {
+    font-size: 8.5px !important;
+    line-height: 1.35 !important;
+  }
+
+  .cv-col-right {
+    border-left: 1px solid #d8d3c6 !important;
+    padding-left: 14px !important;
+    gap: 12px !important;
+  }
+
+  .cv-side-section {
+    gap: 5px !important;
+  }
+
+  .cv-side-title {
+    font-size: 14.5px !important;
+  }
+
+  .cv-side-item-title {
+    font-size: 9px !important;
+    line-height: 12px !important;
+  }
+
+  .cv-side-item-desc,
+  .cv-cert-line {
+    font-size: 8.2px !important;
+    line-height: 11.5px !important;
+  }
+
+  a {
+    text-decoration: none !important;
+    color: inherit !important;
+  }
+}

@@ -1,249 +1,1197 @@
 /* ==========================================================================
-   Projects Section Styling — Premium Header & 4-Column Responsive Grid
+   02 — Works Page (Selected Works — Curious Index)
+   Matches Figma 24:371 with fluid responsive scaling and aspect-ratio SVGs
    ========================================================================== */
 
-.projects-section {
-  position: relative !important;
-  width: 100% !important;
-  padding: 60px 24px 80px !important;
-  border-bottom: 1px solid var(--border, #1e2029) !important;
-  box-sizing: border-box !important;
-  background: transparent !important;
-  min-height: 80vh !important;
-  overflow: hidden !important;
+.works-page {
+  width: 100%;
+  overflow-x: clip;
+  font-family: var(--font-editorial);
+  color: var(--ci-body);
 }
 
-/* Ambient Header Glow — Spans Full 100vw Viewport Dynamically with Theme Accent */
-.projects-header-bg {
-  position: absolute !important;
-  top: 0 !important;
-  left: 50% !important;
-  transform: translateX(-50%) !important;
-  width: 100vw !important;
-  max-width: 100vw !important;
-  height: 550px !important;
-  background: var(--hero-gradient, radial-gradient(ellipse 80% 60% at 50% 0%, var(--accent-glow) 0%, transparent 75%)) !important;
-  pointer-events: none !important;
-  z-index: 0 !important;
-  transition: background 0.5s ease, opacity 0.5s ease !important;
+.stage-eyebrow--sage {
+  color: var(--ci-mineral);
 }
 
-.projects-container {
-  position: relative !important;
-  z-index: 1 !important;
-  max-width: 1300px !important;
-  margin: 0 auto !important;
+.works-orange-link {
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ci-orange);
+  text-decoration: none;
 }
 
-/* ---- Premium Header Wrapper ---- */
-.projects-header-wrapper {
-  display: flex !important;
-  justify-content: space-between !important;
-  align-items: flex-end !important;
-  gap: 32px !important;
-  margin-bottom: 40px !important;
-  padding-bottom: 24px !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+.works-orange-link:hover {
+  text-decoration: underline;
 }
 
-.projects-header-left {
-  max-width: 680px !important;
+.works-sage-link {
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ci-mineral);
+  text-decoration: none;
 }
 
-.badge-category {
-  font-family: var(--mono, monospace) !important;
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  letter-spacing: 1.5px !important;
-  color: var(--accent, #c084fc) !important;
-  background: var(--accent-bg, rgba(168, 85, 247, 0.12)) !important;
-  border: 1px solid var(--accent-border, rgba(168, 85, 247, 0.3)) !important;
-  border-radius: 20px !important;
-  padding: 4px 12px !important;
-  display: inline-block !important;
-  margin-bottom: 14px !important;
-  text-transform: uppercase !important;
+.works-sage-link:hover {
+  color: var(--ci-orange);
 }
 
-.projects-hero-heading {
-  font-size: clamp(32px, 3.8vw, 48px) !important;
-  font-weight: 900 !important;
-  letter-spacing: -0.02em !important;
-  color: var(--text-h, #f3f4f6) !important;
-  margin: 0 0 14px !important;
-  line-height: 1.1 !important;
+/* Reset zoomable buttons */
+.wplate,
+.works-sis__wireframe,
+.works-sis__classroom {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  display: block;
 }
 
-.highlight-text {
-  color: var(--accent, #c084fc) !important;
-  background: linear-gradient(135deg, #ffffff 40%, var(--accent, #c084fc) 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+/* ==========================================================================
+   Stage 1 — Open Title & Filter Tabs
+   ========================================================================== */
+
+.works-header__inner {
+  min-height: 300px;
+  padding: 78px clamp(24px, 5.5vw, 80px) 56px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
 }
 
-.projects-subtitle {
-  font-size: 15px !important;
-  line-height: 1.6 !important;
-  color: var(--text-muted, #9ca3af) !important;
-  margin: 0 !important;
+.works-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  flex-wrap: wrap;
 }
 
-/* ---- Glassmorphism Filter Pills ---- */
-.projects-filters {
-  display: flex !important;
-  align-items: center !important;
-  gap: 10px !important;
-  flex-shrink: 0 !important;
+.works-title__italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(64px, 7.2vw, 104px);
+  font-weight: 400;
+  line-height: 0.96;
+  color: var(--ci-mineral);
 }
 
-.filter-tab {
-  display: inline-flex !important;
-  align-items: center !important;
-  gap: 8px !important;
-  padding: 8px 18px !important;
-  border-radius: 30px !important;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  color: var(--text-muted, #9ca3af) !important;
-  background: rgba(255, 255, 255, 0.04) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  cursor: pointer !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  backdrop-filter: blur(8px) !important;
-  user-select: none !important;
+.works-title__bold {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: clamp(52px, 5.8vw, 84px);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  color: var(--ci-ink);
 }
 
-.filter-tab:hover {
-  color: var(--accent, #c084fc) !important;
-  border-color: var(--accent-border) !important;
-  background: var(--accent-bg) !important;
-  transform: translateY(-2px) !important;
+.works-tabs {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
 }
 
-.filter-tab.active {
-  color: #ffffff !important;
-  background: var(--accent, #c084fc) !important;
-  border-color: var(--accent) !important;
-  box-shadow: 0 4px 16px var(--accent-glow) !important;
+.works-tab {
+  font-family: var(--font-tech);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.58;
+  color: var(--ci-graphite);
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 4px 0;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
 
-.filter-count {
-  font-size: 11px !important;
-  font-weight: 700 !important;
-  padding: 2px 7px !important;
-  border-radius: 12px !important;
-  background: rgba(255, 255, 255, 0.15) !important;
-  color: inherit !important;
+.works-tab:hover {
+  color: var(--ci-ink);
 }
 
-.filter-tab.active .filter-count {
-  background: rgba(255, 255, 255, 0.25) !important;
-  color: #ffffff !important;
+.works-tab.is-active {
+  font-weight: 500;
+  color: var(--ci-ink);
+  border-bottom-color: var(--ci-orange);
 }
 
-/* ---- 4-Column Projects Grid ---- */
-.projects-grid {
-  display: grid !important;
-  grid-template-columns: repeat(4, 1fr) !important;
-  gap: 20px !important;
+/* ==========================================================================
+   Stage 2 — Wanderly Spotlight
+   ========================================================================== */
+
+.works-wanderly__inner {
+  min-height: 620px;
+  padding: 64px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
 }
 
-/* Repository Only Single Button Styling */
-.project-link-btn.repo-only-btn {
-  width: 100% !important;
-  text-align: center !important;
-  justify-content: center !important;
-  background: var(--accent-bg, rgba(168, 85, 247, 0.12)) !important;
-  border: 1px solid var(--accent-border, rgba(168, 85, 247, 0.4)) !important;
-  color: var(--accent, #c084fc) !important;
-  font-weight: 700 !important;
-  padding: 10px 16px !important;
-  border-radius: 8px !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
-  text-decoration: none !important;
+.works-wanderly__title {
+  font-family: var(--font-serif);
+  font-size: clamp(56px, 5.8vw, 84px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--ci-ink);
+  margin: 12px 0 22px;
 }
 
-.project-link-btn.repo-only-btn:hover {
-  background: var(--accent, #c084fc) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px var(--accent-glow) !important;
-  transform: translateY(-1px) !important;
+.works-wanderly__desc {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ci-body);
+  margin: 0 0 28px;
 }
 
-.card-link.repo-only-link {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  width: 100% !important;
-  padding: 10px 16px !important;
-  border-radius: 8px !important;
-  background: var(--accent-bg, rgba(168, 85, 247, 0.12)) !important;
-  border: 1px solid var(--accent-border, rgba(168, 85, 247, 0.4)) !important;
-  color: var(--accent, #c084fc) !important;
-  font-weight: 700 !important;
-  font-size: 13.5px !important;
-  text-decoration: none !important;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1) !important;
+.works-wanderly__collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 740 / 500;
 }
 
-.card-link.repo-only-link:hover {
-  background: var(--accent, #c084fc) !important;
-  border-color: var(--accent) !important;
-  color: #ffffff !important;
-  box-shadow: 0 4px 14px var(--accent-glow) !important;
+.wplate {
+  position: absolute;
+  border-radius: 4px;
+  border: 3px solid var(--ci-sheet);
+  box-shadow: 0 10px 24px rgba(32, 37, 33, 0.16);
+  overflow: hidden;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* Empty State Card */
-.projects-placeholder-card {
-  grid-column: 1 / -1 !important;
-  background: var(--card-bg, #14151d) !important;
-  border: 1px dashed var(--accent-border, rgba(168, 85, 247, 0.4)) !important;
-  border-radius: 20px !important;
-  padding: 48px 32px !important;
-  text-align: center !important;
-  display: flex !important;
-  flex-direction: column !important;
-  align-items: center !important;
-  gap: 16px !important;
-  max-width: 640px !important;
-  margin: 20px auto !important;
+.wplate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
-.placeholder-pulse-icon {
-  width: 44px !important;
-  height: 44px !important;
-  color: var(--accent, #c084fc) !important;
+.wplate:hover {
+  z-index: 8 !important;
+  box-shadow: 0 18px 36px rgba(32, 37, 33, 0.24);
 }
 
-.placeholder-title {
-  font-size: 20px !important;
-  font-weight: 700 !important;
-  color: var(--text-h, #f3f4f6) !important;
-  margin: 0 !important;
+.wplate--pitch {
+  left: 0;
+  top: 12%;
+  width: 58%;
+  aspect-ratio: 430 / 286;
+  transform: rotate(2deg);
+  z-index: 2;
 }
 
-.placeholder-desc {
-  font-size: 14px !important;
-  line-height: 1.6 !important;
-  color: var(--text-muted, #9ca3af) !important;
-  margin: 0 !important;
+.wplate--pitch:hover { transform: rotate(0deg) scale(1.02); }
+
+.wplate--cert {
+  left: 65%;
+  top: 0;
+  width: 31%;
+  aspect-ratio: 224 / 294;
+  transform: rotate(-3deg);
+  z-index: 3;
 }
 
-/* Responsive */
+.wplate--cert img {
+  filter: brightness(1.16) contrast(1.06);
+}
+
+.wplate--cert:hover { transform: rotate(0deg) scale(1.03); }
+
+.wplate--studio {
+  left: 42%;
+  top: 62%;
+  width: 32%;
+  aspect-ratio: 228 / 162;
+  transform: rotate(-4deg);
+  z-index: 4;
+}
+
+.wplate--studio:hover { transform: rotate(0deg) scale(1.03); }
+
+/* ==========================================================================
+   Stage 3 — Engitalize Orbital
+   ========================================================================== */
+
+.works-engitalize__inner {
+  min-height: 640px;
+  padding: 72px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(280px, 430px) minmax(0, 1fr);
+  gap: 56px 76px;
+  align-items: center;
+}
+
+.works-eng-plaque {
+  width: 100%;
+  max-width: 430px;
+  aspect-ratio: 430 / 474;
+  border-radius: 215px;
+  background: var(--ci-sheet);
+  border: 1px solid var(--ci-rule-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px 36px;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.works-eng-plaque:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.28);
+}
+
+.works-eng-plaque__eyebrow {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ci-graphite);
+}
+
+.works-eng-plaque__logo {
+  width: 72%;
+  aspect-ratio: 280 / 75;
+}
+
+.works-eng-plaque__logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.works-eng-plaque__rule {
+  width: 56%;
+  height: 1px;
+  background: var(--ci-rule-light);
+}
+
+.works-eng-plaque__qr {
+  width: 184px;
+  height: 184px;
+  max-width: 54%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 1px solid var(--ci-stone);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.works-eng-plaque__qr img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.works-eng-plaque__caption {
+  font-family: var(--font-tech);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ci-graphite);
+}
+
+.works-eng-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.works-eng-title {
+  font-family: var(--font-serif);
+  font-size: clamp(54px, 5.4vw, 78px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ci-on-dark);
+  margin: 0;
+}
+
+.works-eng-link {
+  font-family: var(--font-tech);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ci-orange);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.works-eng-link:hover {
+  text-decoration: underline;
+}
+
+.works-eng-desc {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ci-on-dark-muted);
+  max-width: 520px;
+  margin: 14px 0 28px;
+}
+
+.works-eng-orbit {
+  position: relative;
+  width: 100%;
+  max-width: 780px;
+  aspect-ratio: 780 / 360;
+}
+
+.works-eng-orbit__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.works-eng-core {
+  position: absolute;
+  left: 45.8%;
+  top: 49.5%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1;
+  text-align: center;
+  color: var(--ci-on-dark);
+}
+
+.works-eng-pill {
+  position: absolute;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--ci-ink-elevated);
+  border: 1px solid var(--ci-mineral-light);
+  font-family: var(--font-editorial);
+  font-size: clamp(10.5px, 0.9vw, 12.5px);
+  font-weight: 600;
+  color: var(--ci-on-dark);
+  white-space: nowrap;
+}
+
+.works-eng-pill--assessments { left: 16.7%; top: 31.1%; }
+.works-eng-pill--quizzes { left: 39.0%; top: 12.2%; }
+.works-eng-pill--flashcards { left: 63.1%; top: 28.9%; }
+.works-eng-pill--resources { left: 34.9%; top: 73.3%; }
+.works-eng-pill--later {
+  left: 67.4%;
+  top: 71.1%;
+  background: transparent;
+  border: 1px dashed var(--ci-graphite);
+  font-family: var(--font-tech);
+  font-style: italic;
+  font-size: clamp(9.5px, 0.75vw, 10.5px);
+  font-weight: 400;
+  color: var(--ci-on-dark-muted);
+}
+
+/* ==========================================================================
+   Stage 4 — eTutorio Edge Architecture
+   ========================================================================== */
+
+.works-etutorio__inner {
+  min-height: 560px;
+  padding: 72px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  gap: 56px 76px;
+  align-items: center;
+}
+
+.works-edge-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 660 / 384;
+}
+
+.works-edge-diagram__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.et-label {
+  position: absolute;
+  transform: translateX(-50%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.et-label--top {
+  left: 50%;
+  top: 5.2%;
+  font-family: var(--font-tech);
+  font-size: clamp(7.5px, 0.7vw, 10px);
+  letter-spacing: 0.09em;
+  color: var(--ci-graphite);
+}
+
+.et-label--browser {
+  left: 17.9%;
+  top: 49.2%;
+  font-family: var(--font-editorial);
+  font-size: clamp(9.5px, 0.85vw, 12px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ci-ink);
+}
+
+.et-label--worker {
+  left: 50%;
+  top: 41.4%;
+  font-family: var(--font-tech);
+  font-size: clamp(8.5px, 0.78vw, 11px);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ci-on-dark);
+}
+
+.et-label--store {
+  left: 82.1%;
+  top: 49.2%;
+  font-family: var(--font-editorial);
+  font-size: clamp(9.5px, 0.82vw, 11.5px);
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ci-ink);
+}
+
+.et-label--req {
+  left: 29.1%;
+  top: 26%;
+  font-family: var(--font-tech);
+  font-size: clamp(7px, 0.65vw, 9px);
+  letter-spacing: 0.06em;
+  color: var(--ci-mineral);
+}
+
+.et-label--lat {
+  left: 70%;
+  top: 26%;
+  font-family: var(--font-tech);
+  font-size: clamp(7px, 0.65vw, 9px);
+  letter-spacing: 0.06em;
+  color: var(--ci-orange);
+}
+
+.et-label--bottom {
+  left: 50%;
+  top: 87.5%;
+  font-family: var(--font-tech);
+  font-size: clamp(7.5px, 0.7vw, 10px);
+  letter-spacing: 0.05em;
+  color: var(--ci-graphite);
+}
+
+.works-etutorio__title {
+  font-family: var(--font-serif);
+  font-size: clamp(56px, 5.6vw, 80px);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--ci-ink);
+  margin: 12px 0 22px;
+}
+
+.works-etutorio__desc {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ci-body);
+  max-width: 500px;
+  margin: 0 0 28px;
+}
+
+/* ==========================================================================
+   Stage 5 — Traffic Sign Classifier (CNN)
+   ========================================================================== */
+
+.works-traffic__inner {
+  min-height: 580px;
+  padding: 72px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 660px) minmax(0, 1fr);
+  gap: 56px 76px;
+  align-items: center;
+}
+
+.works-cnn-diagram {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 660 / 380;
+}
+
+.works-cnn-diagram__svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.cn-label {
+  position: absolute;
+  font-family: var(--font-tech);
+  font-size: clamp(7px, 0.68vw, 9.5px);
+  white-space: nowrap;
+}
+
+.cn-label--input { left: 9.8%; top: 91.1%; transform: translateX(-50%); color: var(--ci-graphite); letter-spacing: 0.06em; }
+.cn-label--l1 { left: 41.5%; top: 35.3%; transform: translateX(-50%); color: var(--ci-on-dark-muted); }
+.cn-label--l2 { left: 41.5%; top: 43.7%; transform: translateX(-50%); color: var(--ci-on-dark-muted); }
+.cn-label--l3 { left: 41.5%; top: 52.1%; transform: translateX(-50%); color: var(--ci-on-dark-muted); }
+.cn-label--l4 { left: 41.5%; top: 60.5%; transform: translateX(-50%); color: var(--ci-orange); }
+.cn-label--pipe { left: 41.5%; top: 77.4%; transform: translateX(-50%); color: var(--ci-graphite); letter-spacing: 0.06em; }
+.cn-label--conf { left: 64.8%; top: 34.7%; color: var(--ci-mineral-light); letter-spacing: 0.06em; }
+.cn-label--stop { left: 64.8%; top: 38.7%; color: var(--ci-on-dark); font-weight: 500; }
+.cn-label--yield { left: 64.8%; top: 48.2%; color: var(--ci-mineral-light); }
+.cn-label--limit { left: 64.8%; top: 57.6%; color: var(--ci-graphite); }
+.cn-label--foot { left: 78.5%; top: 77.4%; transform: translateX(-50%); color: var(--ci-graphite); letter-spacing: 0.04em; }
+
+.works-traffic__title {
+  font-family: var(--font-serif);
+  font-size: clamp(48px, 4.8vw, 68px);
+  font-weight: 400;
+  line-height: 1.06;
+  color: var(--ci-on-dark);
+  margin: 12px 0 22px;
+}
+
+.works-traffic__desc {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ci-on-dark-muted);
+  max-width: 500px;
+  margin: 0 0 28px;
+}
+
+.works-traffic__links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.works-link-dot {
+  color: var(--ci-graphite);
+}
+
+/* ==========================================================================
+   Stage 6 — Polluted Air Detector
+   ========================================================================== */
+
+.works-air__inner {
+  min-height: 620px;
+  padding: 72px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 680px) minmax(0, 1fr);
+  gap: 48px 56px;
+  align-items: center;
+}
+
+.works-air__title {
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 4.5vw, 64px);
+  font-weight: 400;
+  line-height: 1.02;
+  color: var(--ci-ink);
+  margin: 0 0 32px;
+}
+
+.works-air__scatter {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 680 / 224;
+  margin-bottom: 24px;
+}
+
+.works-air__scatter img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.works-air__scatter-label {
+  position: absolute;
+  right: 0;
+  top: 4px;
+  font-family: var(--font-tech);
+  font-size: clamp(9px, 0.78vw, 11px);
+  font-weight: 500;
+  color: var(--ci-orange);
+}
+
+.works-air__desc {
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--ci-body);
+  max-width: 640px;
+  margin: 0 0 24px;
+}
+
+.works-air__photo {
+  width: calc(100% + clamp(24px, 5.5vw, 80px));
+  aspect-ratio: 660 / 376;
+  transform: rotate(2.2deg);
+  box-shadow: 0 14px 32px rgba(20, 26, 20, 0.16);
+  overflow: hidden;
+}
+
+.works-air__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ==========================================================================
+   Stage 7 — AUPP Student Information System
+   ========================================================================== */
+
+.works-sis__inner {
+  min-height: 640px;
+  padding: 72px clamp(24px, 5.5vw, 80px);
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 48px 56px;
+  align-items: center;
+}
+
+.works-sis__title {
+  font-family: var(--font-serif);
+  font-size: clamp(44px, 4.2vw, 60px);
+  font-weight: 400;
+  line-height: 1.04;
+  color: var(--ci-ink);
+  margin: 0 0 24px;
+}
+
+.works-sis__desc {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: var(--ci-body);
+  margin: 0 0 28px;
+}
+
+.works-sis__tags {
+  font-family: var(--font-tech);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ci-orange);
+  margin: 0;
+}
+
+.works-sis__collage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 780 / 480;
+}
+
+.works-sis__wireframe {
+  position: absolute;
+  left: 7%;
+  top: 4%;
+  width: 64%;
+  aspect-ratio: 492 / 286;
+  transform: rotate(3deg);
+  box-shadow: 0 14px 32px rgba(20, 26, 20, 0.18);
+  overflow: hidden;
+  z-index: 2;
+  transition: transform 0.25s ease;
+}
+
+.works-sis__wireframe:hover {
+  transform: rotate(1deg) scale(1.02);
+  z-index: 6;
+}
+
+.works-sis__classroom {
+  position: absolute;
+  right: 0;
+  top: 26%;
+  width: 28%;
+  aspect-ratio: 214 / 146;
+  border-radius: 4px;
+  border: 3px solid var(--ci-sheet);
+  box-shadow: 0 10px 24px rgba(32, 37, 33, 0.16);
+  transform: rotate(-3deg);
+  overflow: hidden;
+  z-index: 4;
+  transition: transform 0.25s ease;
+}
+
+.works-sis__classroom img {
+  filter: saturate(0.86) contrast(1.04) sepia(0.05);
+}
+
+.works-sis__classroom:hover {
+  transform: rotate(0deg) scale(1.03);
+  z-index: 6;
+}
+
+.works-sis__wireframe img,
+.works-sis__classroom img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.works-sis-slip {
+  position: absolute;
+  margin: 0;
+  padding: 18px 20px;
+  z-index: 5;
+}
+
+.works-sis-slip--light {
+  left: 0;
+  bottom: 4%;
+  width: 36%;
+  background: var(--ci-sheet);
+  color: var(--ci-ink);
+  box-shadow: 0 12px 24px rgba(20, 26, 20, 0.14);
+  transform: rotate(-3.2deg);
+}
+
+.works-sis-slip__quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(16px, 1.55vw, 22px);
+  line-height: 1.18;
+  color: var(--ci-ink);
+  margin: 0 0 6px;
+}
+
+.works-sis-slip__cite {
+  font-family: var(--font-tech);
+  font-style: normal;
+  font-size: 10px;
+  color: var(--ci-graphite);
+}
+
+.works-sis-slip--dark {
+  right: 8%;
+  bottom: 0;
+  width: 40%;
+  background: var(--ci-ink);
+  color: var(--ci-on-dark);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.24);
+  transform: rotate(1.8deg);
+}
+
+.works-sis-slip--dark h3 {
+  font-family: var(--font-editorial);
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.works-sis-slip--dark p {
+  font-size: clamp(11px, 0.9vw, 13px);
+  line-height: 1.52;
+  color: var(--ci-on-dark-muted);
+  margin: 0;
+}
+
+/* ==========================================================================
+   Stage 8 — Additional Archive Works
+   ========================================================================== */
+
+.works-archive__inner {
+  min-height: 290px;
+  padding: 48px clamp(24px, 5.5vw, 80px) 60px;
+  display: flex;
+  flex-direction: column;
+}
+
+.works-archive__eyebrow {
+  font-family: var(--font-tech);
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
+  color: var(--ci-graphite);
+  margin: 0 0 22px;
+}
+
+.works-archive-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 24px;
+  width: fit-content;
+  text-decoration: none;
+  color: var(--ci-ink);
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.works-archive-row--khmer:hover {
+  transform: translateX(8px);
+  color: var(--ci-orange);
+}
+
+.works-archive-row--mastermind {
+  margin-left: clamp(0px, 28vw, 460px);
+  margin-top: 14px;
+}
+
+.works-archive-title {
+  font-family: var(--font-serif);
+  font-size: clamp(36px, 3.8vw, 54px);
+  font-weight: 400;
+  line-height: 1.1;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.works-archive-title:hover {
+  color: var(--ci-orange);
+}
+
+.works-archive-title--italic {
+  font-style: italic;
+}
+
+.works-archive-meta {
+  font-family: var(--font-tech);
+  font-size: 12px;
+  color: var(--ci-mineral);
+  white-space: nowrap;
+}
+
+.works-archive-sublink {
+  color: var(--ci-mineral);
+  text-decoration: none;
+}
+
+.works-archive-sublink:hover {
+  color: var(--ci-orange);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
 @media (max-width: 1024px) {
-  .projects-header-wrapper {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 20px !important;
+  .works-wanderly__inner,
+  .works-engitalize__inner,
+  .works-etutorio__inner,
+  .works-traffic__inner,
+  .works-air__inner,
+  .works-sis__inner {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 56px 24px;
+    gap: 36px;
   }
-  .projects-grid {
-    grid-template-columns: repeat(2, 1fr) !important;
+
+  .works-air__photo {
+    width: 100%;
+    transform: rotate(1deg);
+  }
+
+  .works-eng-plaque {
+    margin: 0 auto;
+  }
+
+  .works-archive-row--mastermind {
+    margin-left: 0;
   }
 }
 
-@media (max-width: 640px) {
-  .projects-grid {
-    grid-template-columns: 1fr !important;
+@media (max-width: 680px) {
+  .works-header__inner {
+    min-height: auto;
+    padding: 44px 20px 32px;
+  }
+
+  .works-wanderly__inner,
+  .works-etutorio__inner,
+  .works-traffic__inner,
+  .works-sis__inner {
+    padding: 44px 20px;
+  }
+
+  .works-title {
+    gap: 12px;
+  }
+
+  .works-tabs {
+    gap: 18px;
+    padding-bottom: 4px;
+  }
+
+  .works-tab {
+    min-height: 40px;
+  }
+
+  /* ─── Stage 2 — Wanderly (Clean Straight Mobile Grid) ─── */
+  .works-wanderly__collage {
+    aspect-ratio: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    align-items: start;
+  }
+
+  .wplate--pitch,
+  .wplate--cert,
+  .wplate--studio {
+    border: 3px solid var(--ci-sheet);
+    border-radius: 3px;
+  }
+
+  .wplate--pitch {
+    position: static;
+    grid-column: 1 / -1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 350 / 224;
+    transform: none;
+  }
+
+  .wplate--cert {
+    position: static;
+    grid-column: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 168 / 212;
+    transform: none;
+  }
+
+  .wplate--studio {
+    position: static;
+    grid-column: 2;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 168 / 130;
+    transform: none;
+  }
+
+  /* ─── Stage 3 — Engitalize (Minimal Dark Stage + Tilted QR) ─── */
+  .works-engitalize__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 44px 20px;
+  }
+
+  .works-eng-content {
+    order: 1;
+  }
+
+  .works-eng-link,
+  .works-eng-orbit {
+    display: none;
+  }
+
+  .works-eng-plaque {
+    order: 2;
+    width: auto;
+    max-width: none;
+    height: auto;
+    aspect-ratio: auto;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    padding: 12px 0;
+    box-shadow: none;
+    margin: 0 auto;
+  }
+
+  .works-eng-plaque__logo,
+  .works-eng-plaque__rule,
+  .works-eng-plaque__caption {
+    display: none;
+  }
+
+  .works-eng-plaque__qr {
+    width: 152px;
+    max-width: none;
+    height: 152px;
+    aspect-ratio: 1 / 1;
+    padding: 10px;
+    background: #ffffff;
+    border: none;
+    border-radius: 6px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+    transform: rotate(9deg);
+    margin: 0 auto;
+  }
+
+  /* ─── Stage 4 — eTutorio Edge Diagram (Mobile Scale) ─── */
+  .et-label--top,
+  .et-label--bottom {
+    font-size: 6.5px;
+    letter-spacing: 0.04em;
+  }
+
+  .et-label--req,
+  .et-label--lat {
+    font-size: 6px;
+    top: 24%;
+  }
+
+  .et-label--browser,
+  .et-label--store {
+    font-size: 7.5px;
+    top: 47%;
+    line-height: 1.2;
+  }
+
+  .et-label--worker {
+    font-size: 7px;
+    top: 40%;
+    line-height: 1.25;
+  }
+
+  /* ─── Stage 5 — Traffic Sign Classifier CNN Diagram (Mobile Scale) ─── */
+  .cn-label {
+    font-size: 5.5px;
+    letter-spacing: 0.02em;
+  }
+
+  .cn-label--pipe {
+    font-size: 5px;
+    left: 41.5%;
+    top: 78%;
+  }
+
+  .cn-label--foot {
+    font-size: 4.8px;
+    left: 77%;
+    top: 78%;
+    max-width: 44%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+  }
+
+  .cn-label--conf {
+    font-size: 5px;
+    top: 33%;
+  }
+
+  .cn-label--stop {
+    font-size: 5.5px;
+    top: 37.5%;
+  }
+
+  .cn-label--yield {
+    font-size: 5.5px;
+    top: 47%;
+  }
+
+  .cn-label--limit {
+    font-size: 5.5px;
+    top: 56.5%;
+  }
+
+  .works-traffic__links {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .works-link-dot {
+    display: none;
+  }
+
+  /* ─── Stage 6 — Polluted Air Detector (Photo Between Scatter & Desc) ─── */
+  .works-air__inner {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 44px 20px;
+  }
+
+  .works-air__copy {
+    display: contents;
+  }
+
+  .works-air__title {
+    order: 1;
+    margin: 0;
+  }
+
+  .works-air__scatter {
+    order: 2;
+    margin: 0;
+  }
+
+  .works-air__photo {
+    order: 3;
+    width: 100%;
+    transform: none;
+  }
+
+  .works-air__desc {
+    order: 4;
+    margin: 0;
+  }
+
+  .works-sage-link {
+    order: 5;
+  }
+
+  /* ─── Stage 7 — AUPP SIS (Tilted Collage & Slips) ─── */
+  .works-sis__collage {
+    aspect-ratio: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .works-sis__wireframe {
+    position: static;
+    width: 100%;
+    transform: rotate(-2deg);
+  }
+
+  .works-sis__classroom {
+    position: static;
+    width: 72%;
+    transform: rotate(-9deg);
+    margin: 8px 0 8px 10px;
+  }
+
+  .works-sis-slip {
+    position: static;
+    width: 100%;
+  }
+
+  .works-sis-slip--light {
+    transform: rotate(5deg);
+    margin: 6px 0;
+  }
+
+  .works-sis-slip--dark {
+    transform: rotate(-5deg);
+    margin: 6px 0;
+  }
+
+  .works-archive__inner {
+    padding: 40px 20px 48px;
+  }
+
+  .works-archive-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wplate,
+  .works-eng-plaque,
+  .works-sis__wireframe,
+  .works-sis__classroom,
+  .works-archive-row {
+    transition: none;
   }
 }

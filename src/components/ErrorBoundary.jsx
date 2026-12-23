@@ -1,4 +1,5 @@
 import { Component } from 'react';
+import { AlertTriangle, RotateCcw, Home } from 'lucide-react';
 import '../styles/ErrorBoundary.css';
 
 class ErrorBoundary extends Component {
@@ -30,26 +31,24 @@ class ErrorBoundary extends Component {
 
       return (
         <div className="error-boundary-container">
-          <div className="error-boundary-card">
-            <div className="error-icon-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
-                <line x1="12" y1="9" x2="12" y2="13" />
-                <line x1="12" y1="17" x2="12.01" y2="17" />
-              </svg>
+          <div className="error-boundary-card" role="alert">
+            <div className="error-icon-box" aria-hidden="true">
+              <AlertTriangle size={24} strokeWidth={1.85} />
             </div>
-            <h3 className="error-title">
-              {this.props.sectionName ? `Something went wrong in ${this.props.sectionName}` : 'Oops! Something went wrong'}
-            </h3>
+            <h2 className="error-title">
+              {this.props.sectionName ? `Something went wrong in ${this.props.sectionName}` : 'Unexpected Rendering Error'}
+            </h2>
             <p className="error-description">
-              An unexpected error occurred while rendering this component. You can try reloading this view or returning to safety.
+              This section encountered an unexpected error while rendering. You can retry loading it or return to the home page.
             </p>
             <div className="error-actions">
-              <button onClick={this.handleReset} className="btn btn-primary">
-                Try Again
+              <button type="button" onClick={this.handleReset} className="btn btn-primary">
+                <RotateCcw size={15} strokeWidth={2} />
+                <span>Try Again</span>
               </button>
-              <a href="#/" className="btn btn-secondary">
-                Back to Home
+              <a href="/" className="btn btn-secondary">
+                <Home size={15} strokeWidth={2} />
+                <span>Back to Home</span>
               </a>
             </div>
           </div>
