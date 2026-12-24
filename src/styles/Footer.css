@@ -86,7 +86,7 @@
   font-family: var(--font-tech);
   font-size: 10.5px;
   line-height: 1.6;
-  color: var(--ci-graphite);
+  color: #9A9E96;
   white-space: nowrap;
 }
 

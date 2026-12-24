@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { X, Send, Copy, Check, ExternalLink } from 'lucide-react';
 import { profile } from '../data/portfolioData.js';
-import telegramQrImg from '../assets/orbital/telegram-qr-vnr.png';
+import telegramQrImg from '../assets/orbital/telegram-qr-vnr.webp';
 import '../styles/TelegramModal.css';
 
 export default function TelegramModal({ isOpen, onClose }) {
@@ -77,6 +77,9 @@ export default function TelegramModal({ isOpen, onClose }) {
             src={telegramQrImg}
             alt={`Telegram QR code for ${profile.telegramHandle}`}
             className="telegram-qr-image"
+            width="512"
+            height="512"
+            decoding="async"
           />
         </div>
 

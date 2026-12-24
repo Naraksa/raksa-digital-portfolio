@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import Lightbox from './Lightbox.jsx';
-import heroCodecImg from '../assets/orbital/hero-codec.png';
-import commCharityGouache from '../assets/orbital/comm-charity-gouache.jpg';
+import heroCodecImg from '../assets/orbital/hero-codec.webp';
+import commCharityGouache from '../assets/orbital/comm-charity-gouache.webp';
 import commExpandingRipples from '../assets/orbital/comm-expanding-ripples.svg';
-import commMouGouache from '../assets/orbital/comm-mou-gouache.jpg';
-import commEnglishClubGouache from '../assets/orbital/comm-english-club-gouache.jpg';
-import commDmeetupGouache from '../assets/orbital/comm-dmeetup-gouache.jpg';
-import unitourGouache from '../assets/orbital/unitour-gouache.png';
+import commMouGouache from '../assets/orbital/comm-mou-gouache.webp';
+import commEnglishClubGouache from '../assets/orbital/comm-english-club-gouache.webp';
+import commDmeetupGouache from '../assets/orbital/comm-dmeetup-gouache.webp';
+import unitourGouache from '../assets/orbital/unitour-gouache.webp';
 import '../styles/Community.css';
 
 const galleryImages = [
@@ -57,6 +57,9 @@ export default function Community() {
               src={heroCodecImg}
               alt="CODE-C 2025 documentary frame"
               className="comm-cover-img"
+              width="800"
+              height="450"
+              decoding="async"
             />
           </button>
 
@@ -74,6 +77,9 @@ export default function Community() {
               src={commCharityGouache}
               alt="Spring Hope 2.0 — editorial gouache vignette"
               className="comm-cover-img"
+              width="1200"
+              height="800"
+              decoding="async"
             />
           </button>
 
@@ -93,6 +99,8 @@ export default function Community() {
             alt=""
             aria-hidden="true"
             className="comm-ripples-bg"
+            loading="lazy"
+            decoding="async"
           />
 
           {/* Column 1 — Campus */}
@@ -121,6 +129,10 @@ export default function Community() {
                 src={commMouGouache}
                 alt="AUPP x Bamnang MOU vignette"
                 className="comm-cover-img comm-img-mou-filter"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
               />
             </button>
 
@@ -145,6 +157,10 @@ export default function Community() {
                 src={commEnglishClubGouache}
                 alt="Bamnang English Club vignette"
                 className="comm-cover-img"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
               />
             </button>
           </div>
@@ -175,6 +191,10 @@ export default function Community() {
                 src={commDmeetupGouache}
                 alt="Digital Connect Meetup vignette"
                 className="comm-cover-img"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
               />
             </button>
 
@@ -199,6 +219,10 @@ export default function Community() {
                 src={unitourGouache}
                 alt="CADT University Tour vignette"
                 className="comm-cover-img"
+                width="1200"
+                height="800"
+                loading="lazy"
+                decoding="async"
               />
             </button>
           </div>

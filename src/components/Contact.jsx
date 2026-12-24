@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { AlertCircle, CheckCircle2, Mail, Send } from 'lucide-react';
 import { profile } from '../data/portfolioData.js';
 import TelegramModal from './TelegramModal.jsx';
-import phnomPenhImg from '../assets/orbital/contact-phnom-penh.png';
-import telegramQrImg from '../assets/orbital/telegram-qr-vnr.png';
+import phnomPenhImg from '../assets/orbital/contact-phnom-penh.webp';
+import telegramQrImg from '../assets/orbital/telegram-qr-vnr.webp';
 import arrowSignal from '../assets/orbital/arrow-signal.svg';
 import '../styles/Contact.css';
 
@@ -100,6 +100,10 @@ export default function Contact() {
                 src={phnomPenhImg}
                 alt="Sunlit architecture in Phnom Penh, Cambodia"
                 className="contact-photo-img"
+                width="1200"
+                height="675"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
             <figcaption className="contact-photo-caption">
@@ -186,6 +190,10 @@ export default function Contact() {
                     src={telegramQrImg}
                     alt={`Telegram QR code for ${profile.telegramHandle}`}
                     className="telegram-pass-qr-img"
+                    width="512"
+                    height="512"
+                    loading="lazy"
+                    decoding="async"
                   />
                 </span>
               </button>

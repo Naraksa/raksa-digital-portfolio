@@ -3,11 +3,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { certifications } from '../data/portfolioData.js';
 import Lightbox from './Lightbox.jsx';
 
-import imgPersonalBook from '../assets/orbital/about-personal-book.jpg';
-import imgAuppLab from '../assets/orbital/aupp-lab.jpg';
-import imgIflAward from '../assets/orbital/about-ifl-award.jpg';
-import imgSpringGrad from '../assets/orbital/about-spring-grad.jpg';
-import imgHsGouache from '../assets/orbital/about-hs-gouache.jpg';
+import imgPersonalBook from '../assets/orbital/about-personal-book.webp';
+import imgAuppLab from '../assets/orbital/aupp-lab.webp';
+import imgIflAward from '../assets/orbital/about-ifl-award.webp';
+import imgSpringGrad from '../assets/orbital/about-spring-grad.webp';
+import imgHsGouache from '../assets/orbital/about-hs-gouache.webp';
 
 import svgLensCircle from '../assets/orbital/about-lens-circle.svg';
 import svgCapsuleOrbit from '../assets/orbital/about-capsule-orbit.svg';
@@ -91,8 +91,8 @@ export default function About() {
       {/* ─── Stage 1: Venn Opening (Mineral Green) ─────────────────────── */}
       <section className="stage stage--mineral about-opening" aria-labelledby="about-heading">
         <div className="stage-inner about-opening__inner">
-          <img src={svgLensCircle} alt="" className="about-lens-circle" aria-hidden="true" />
-          <img src={svgCapsuleOrbit} alt="" className="about-capsule-orbit" aria-hidden="true" />
+          <img src={svgLensCircle} alt="" className="about-lens-circle" aria-hidden="true" decoding="async" />
+          <img src={svgCapsuleOrbit} alt="" className="about-capsule-orbit" aria-hidden="true" decoding="async" />
 
           <div className="about-opening__copy">
             <h1 id="about-heading" className="about-title">
@@ -125,7 +125,7 @@ export default function About() {
               }
               aria-label="Enlarge portrait of Raksa reading"
             >
-              <img src={imgPersonalBook} alt="Raksa holding an open yellow book in front of wood shelving" />
+              <img src={imgPersonalBook} alt="Raksa holding an open yellow book in front of wood shelving" width="1200" height="900" fetchPriority="high" decoding="async" />
             </button>
             <p className="about-coords">11.55° N · Phnom Penh</p>
           </div>
@@ -136,7 +136,7 @@ export default function About() {
       <section className="stage stage--paper about-skills" aria-labelledby="skills-heading">
         <div className="stage-inner about-skills__inner">
           <div className="skill-rings-stage" aria-hidden="true">
-            <img src={svgSkillRings} alt="" className="skill-rings-svg" />
+            <img src={svgSkillRings} alt="" className="skill-rings-svg" loading="lazy" decoding="async" />
             <span className="skill-rings-core-label">core</span>
 
             {skillNodes.map((node) => {
@@ -204,7 +204,7 @@ export default function About() {
       <section className="stage stage--stone about-edu" aria-labelledby="education-heading">
         <div className="stage-inner about-edu__inner">
           <h2 id="education-heading" className="sr-only">Education Path</h2>
-          <img src={svgWindingPath} alt="" className="edu-winding-path" aria-hidden="true" />
+          <img src={svgWindingPath} alt="" className="edu-winding-path" aria-hidden="true" loading="lazy" decoding="async" />
 
           {/* Stop 1 — AUPP */}
           <article className="edu-stop edu-stop--aupp">
@@ -216,7 +216,7 @@ export default function About() {
               onClick={() => openLightbox(educationGallery, 0, 'Education Journey')}
               aria-label="Enlarge AUPP coding lab photo"
             >
-              <img src={imgAuppLab} alt="AUPP students working on laptops in class" />
+              <img src={imgAuppLab} alt="AUPP students working on laptops in class" width="1200" height="900" loading="lazy" decoding="async" />
             </button>
           </article>
 
@@ -233,7 +233,7 @@ export default function About() {
               onClick={() => openLightbox(educationGallery, 1, 'Education Journey')}
               aria-label="Enlarge IFL Excellence Award certificate photo"
             >
-              <img src={imgIflAward} alt="IFL Excellence Award certificate beside a Canon digital camera" />
+              <img src={imgIflAward} alt="IFL Excellence Award certificate beside a Canon digital camera" width="676" height="1200" loading="lazy" decoding="async" />
             </button>
           </article>
 
@@ -249,7 +249,7 @@ export default function About() {
               onClick={() => openLightbox(educationGallery, 2, 'Education Journey')}
               aria-label="Enlarge Spring Education Center graduation portrait"
             >
-              <img src={imgSpringGrad} alt="Raksa holding his Spring Education Center graduation folio" />
+              <img src={imgSpringGrad} alt="Raksa holding his Spring Education Center graduation folio" width="900" height="1200" loading="lazy" decoding="async" />
             </button>
           </article>
 
@@ -265,7 +265,7 @@ export default function About() {
               onClick={() => openLightbox(educationGallery, 3, 'Education Journey')}
               aria-label="Enlarge high school graduating cohort illustration"
             >
-              <img src={imgHsGouache} alt="Editorial gouache vignette of Cambodian high school cohort" />
+              <img src={imgHsGouache} alt="Editorial gouache vignette of Cambodian high school cohort" width="1200" height="800" loading="lazy" decoding="async" />
             </button>
           </article>
         </div>
@@ -296,7 +296,7 @@ export default function About() {
                   title={`${cert.title} — ${cert.issuer} (${cert.date})`}
                   aria-label={`Inspect ${cert.title} certificate from ${cert.issuer}`}
                 >
-                  <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} />
+                  <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} loading="lazy" decoding="async" />
                   <span className="cert-card__tooltip">{cert.title}</span>
                 </button>
               ))}
@@ -315,7 +315,7 @@ export default function About() {
                     title={`${cert.title} — ${cert.issuer} (${cert.date})`}
                     aria-label={`Inspect ${cert.title} certificate from ${cert.issuer}`}
                   >
-                    <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} />
+                    <img src={cert.image} alt={`${cert.title} — ${cert.issuer}`} loading="lazy" decoding="async" />
                     <span className="cert-card__tooltip">{cert.title}</span>
                   </button>
                 );

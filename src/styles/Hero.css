@@ -341,7 +341,7 @@
   font-family: var(--font-tech);
   font-size: 10.5px;
   line-height: 1.58;
-  color: var(--ci-graphite);
+  color: #5E615A;
   margin: 0;
 }
 
@@ -620,7 +620,7 @@
   font-family: var(--font-tech);
   font-size: 9.5px;
   letter-spacing: 0.7px;
-  color: var(--ci-graphite);
+  color: #5E615A;
 }
 
 .eng-title {
@@ -656,7 +656,7 @@
   font-family: var(--font-tech);
   font-size: 12px;
   font-weight: 500;
-  color: var(--ci-orange);
+  color: #B8451F;
   text-decoration: none;
 }
 
@@ -1029,7 +1029,7 @@
   font-family: var(--font-tech);
   font-size: 10.5px;
   letter-spacing: 0.9px;
-  color: var(--ci-graphite);
+  color: #9A9E96;
   margin: 0 0 24px;
 }
 

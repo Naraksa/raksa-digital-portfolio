@@ -2,18 +2,18 @@ import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Lightbox from './Lightbox.jsx';
 
-import imgPortrait from '../assets/orbital/hero-portrait.png';
-import imgCodec from '../assets/orbital/hero-codec.png';
-import imgWanderlyPitch from '../assets/orbital/wanderly-pitch-gouache.png';
-import imgWanderlyCert from '../assets/orbital/wanderly-aim-cert.jpg';
-import imgWanderlyStudio from '../assets/orbital/wanderly-studio.png';
+import imgPortrait from '../assets/orbital/hero-portrait.webp';
+import imgCodec from '../assets/orbital/hero-codec.webp';
+import imgWanderlyPitch from '../assets/orbital/wanderly-pitch-gouache.webp';
+import imgWanderlyCert from '../assets/orbital/wanderly-aim-cert.webp';
+import imgWanderlyStudio from '../assets/orbital/wanderly-studio.webp';
 import imgEngitalizeLogo from '../assets/orbital/engitalize-logo.png';
-import imgEngitalizeQr from '../assets/orbital/engitalize-qr.png';
-import imgSkyline from '../assets/orbital/skyline-haze.png';
-import imgUxSketch from '../assets/orbital/ux-sketch-collage.png';
-import imgAuppLab from '../assets/orbital/aupp-lab.jpg';
-import imgIflAward from '../assets/orbital/ifl-award-portrait.jpg';
-import imgUnitour from '../assets/orbital/unitour-gouache.png';
+import imgEngitalizeQr from '../assets/orbital/engitalize-qr.webp';
+import imgSkyline from '../assets/orbital/skyline-haze.webp';
+import imgUxSketch from '../assets/orbital/ux-sketch-collage.webp';
+import imgAuppLab from '../assets/orbital/aupp-lab.webp';
+import imgIflAward from '../assets/orbital/ifl-award-portrait.webp';
+import imgUnitour from '../assets/orbital/unitour-gouache.webp';
 
 import svgArrowSignal from '../assets/orbital/arrow-signal.svg';
 import svgArrowInk from '../assets/orbital/arrow-ink.svg';
@@ -94,21 +94,29 @@ export default function Hero() {
             aria-hidden="true"
             style={{ transform: `translate3d(${offset.x * -10}px, ${offset.y * -8}px, 0)` }}
           >
-            <img src={svgNebulaMineral} alt="" className="hero-svg-fill" />
+            <img src={svgNebulaMineral} alt="" className="hero-svg-fill" width="960" height="960" decoding="async" />
           </div>
           <div
             className="hero-nebula hero-nebula--orange"
             aria-hidden="true"
             style={{ transform: `translate3d(${offset.x * 12}px, ${offset.y * 10}px, 0)` }}
           >
-            <img src={svgNebulaOrange} alt="" className="hero-svg-fill" />
+            <img src={svgNebulaOrange} alt="" className="hero-svg-fill" width="720" height="720" decoding="async" />
           </div>
           <div
             className="hero-orbital-arcs"
             aria-hidden="true"
             style={{ transform: `translate3d(${offset.x * 5}px, ${offset.y * 4}px, 0)` }}
           >
-            <img src={svgOrbitalArcsHero} alt="" className="hero-svg-fill" />
+            <img
+              src={svgOrbitalArcsHero}
+              alt=""
+              className="hero-svg-fill"
+              width="1335"
+              height="860"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
 
           {/* Left Editorial Statement */}
@@ -143,6 +151,10 @@ export default function Hero() {
                 src={imgPortrait}
                 alt="Veasna Naraksa portrait"
                 className="hero-portrait-img"
+                width="760"
+                height="732"
+                fetchPriority="high"
+                decoding="async"
               />
             </div>
 
@@ -156,7 +168,7 @@ export default function Hero() {
               onClick={() => openLightbox([{ src: imgCodec, alt: 'CODE-C 2025 — Bamnang booth in Phnom Penh' }], 0, 'CODE-C 2025')}
               aria-label="Inspect CODE-C 2025 photo"
             >
-              <img src={imgCodec} alt="Candid booth moment at CODE-C 2025" />
+              <img src={imgCodec} alt="Candid booth moment at CODE-C 2025" width="800" height="450" decoding="async" />
             </button>
 
             <div className="hero-field-note">
@@ -184,15 +196,15 @@ export default function Hero() {
       {/* ─── Stage 1A: Dual-Degree Venn (Archive Paper) ────────────────── */}
       <section id="dual-degree-stage" className="stage stage--paper stage-venn" aria-label="Dual degree background">
         <div className="stage-inner stage-venn__inner">
-          <img src={svgVennLeft} alt="" className="venn-circle venn-circle--left" aria-hidden="true" />
-          <img src={svgVennRight} alt="" className="venn-circle venn-circle--right" aria-hidden="true" />
+          <img src={svgVennLeft} alt="" className="venn-circle venn-circle--left" aria-hidden="true" loading="lazy" decoding="async" />
+          <img src={svgVennRight} alt="" className="venn-circle venn-circle--right" aria-hidden="true" loading="lazy" decoding="async" />
 
           <div className="venn-label venn-label--left">
-            <h3 className="venn-label__title">
+            <h2 className="venn-label__title">
               B.S. Software
               <br />
               Development
-            </h3>
+            </h2>
             <p className="venn-label__sub">
               AUPP · Year 4
               <br />
@@ -205,11 +217,11 @@ export default function Hero() {
           </blockquote>
 
           <div className="venn-label venn-label--right">
-            <h3 className="venn-label__title">
+            <h2 className="venn-label__title">
               B.A. in
               <br />
               English
-            </h3>
+            </h2>
             <p className="venn-label__sub">
               IFL, RUPP
               <br />
@@ -223,7 +235,7 @@ export default function Hero() {
             onClick={() => openLightbox(dualDegreeGallery, 0, 'Dual Degree Life')}
             aria-label="Enlarge AUPP coding lab photo"
           >
-            <img src={imgAuppLab} alt="AUPP students working on laptops in lab" />
+            <img src={imgAuppLab} alt="AUPP students working on laptops in lab" width="1200" height="900" loading="lazy" decoding="async" />
           </button>
 
           <button
@@ -232,7 +244,7 @@ export default function Hero() {
             onClick={() => openLightbox(dualDegreeGallery, 1, 'Dual Degree Life')}
             aria-label="Enlarge IFL Excellence Award portrait"
           >
-            <img src={imgIflAward} alt="Raksa holding the IFL Excellence Award certificate" />
+            <img src={imgIflAward} alt="Raksa holding the IFL Excellence Award certificate" width="1200" height="970" loading="lazy" decoding="async" />
           </button>
         </div>
       </section>
@@ -255,7 +267,7 @@ export default function Hero() {
               onClick={() => openLightbox(wanderlyGallery, 0, 'Wanderly × FirstWave AIM')}
               aria-label="Enlarge Wanderly FirstWave pitch illustration"
             >
-              <img src={imgWanderlyPitch} alt="Wanderly founders pitching on stage at FirstWave AI in Motion" />
+              <img src={imgWanderlyPitch} alt="Wanderly founders pitching on stage at FirstWave AI in Motion" width="1200" height="800" loading="lazy" decoding="async" />
             </button>
             <button
               type="button"
@@ -263,7 +275,7 @@ export default function Hero() {
               onClick={() => openLightbox(wanderlyGallery, 1, 'Wanderly × FirstWave AIM')}
               aria-label="Enlarge WanderlyKH Certificate of Completion"
             >
-              <img src={imgWanderlyCert} alt="Framed WanderlyKH certificate from FirstWave AI in Motion" />
+              <img src={imgWanderlyCert} alt="Framed WanderlyKH certificate from FirstWave AI in Motion" width="676" height="1200" loading="lazy" decoding="async" />
             </button>
             <button
               type="button"
@@ -271,7 +283,7 @@ export default function Hero() {
               onClick={() => openLightbox(wanderlyGallery, 2, 'Wanderly × FirstWave AIM')}
               aria-label="Enlarge Wanderly studio shoot photo"
             >
-              <img src={imgWanderlyStudio} alt="Behind-the-scenes Wanderly studio portrait" />
+              <img src={imgWanderlyStudio} alt="Behind-the-scenes Wanderly studio portrait" width="1200" height="900" loading="lazy" decoding="async" />
             </button>
           </div>
         </div>
@@ -282,9 +294,9 @@ export default function Hero() {
         <div className="stage-inner stage-engitalize__inner">
           {/* Left Product Specimen Plate */}
           <div className="eng-plate">
-            <img src={svgOrbitalArcsEng} alt="" className="eng-plate__arcs" aria-hidden="true" />
+            <img src={svgOrbitalArcsEng} alt="" className="eng-plate__arcs" aria-hidden="true" loading="lazy" decoding="async" />
             <div className="eng-plate__logo-wrap">
-              <img src={imgEngitalizeLogo} alt="Engitalize" className="eng-plate__logo" />
+              <img src={imgEngitalizeLogo} alt="Engitalize" className="eng-plate__logo" width="747" height="199" loading="lazy" decoding="async" />
             </div>
             <p className="eng-plate__sub">Assessments · Quizzes · Flashcards · Resources</p>
             <div className="eng-plate__rule" aria-hidden="true" />
@@ -297,10 +309,10 @@ export default function Hero() {
               target="_blank"
               rel="noopener noreferrer"
               className="eng-qr-card"
-              aria-label="Open Engitalize live MVP"
+              aria-label="Scan live MVP — open Engitalize"
             >
               <div className="eng-qr-card__img-wrap">
-                <img src={imgEngitalizeQr} alt="QR code for engitalize.vercel.app" />
+                <img src={imgEngitalizeQr} alt="QR code for engitalize.vercel.app" width="512" height="512" loading="lazy" decoding="async" />
               </div>
               <span className="eng-qr-card__caption">SCAN · LIVE MVP</span>
             </a>
@@ -325,7 +337,7 @@ export default function Hero() {
           </div>
 
           <div className="eng-orbit">
-            <img src={svgMvpOrbitArcs} alt="" className="eng-orbit__svg" aria-hidden="true" />
+            <img src={svgMvpOrbitArcs} alt="" className="eng-orbit__svg" aria-hidden="true" loading="lazy" decoding="async" />
             <span className="eng-pill eng-pill--assessments">Assessments</span>
             <span className="eng-pill eng-pill--quizzes">Quizzes</span>
             <span className="eng-pill eng-pill--flashcards">Flashcards</span>
@@ -349,7 +361,7 @@ export default function Hero() {
             </p>
 
             <div className="mini-edge-diagram" role="img" aria-label="Edge architecture flow from Browser to Edge Worker to Sessions">
-              <img src={svgMiniEdgeArc} alt="" className="mini-edge-diagram__svg" />
+              <img src={svgMiniEdgeArc} alt="" className="mini-edge-diagram__svg" loading="lazy" decoding="async" />
               <span className="edge-label edge-label--browser">Browser</span>
               <span className="edge-label edge-label--worker">Edge Worker</span>
               <span className="edge-label edge-label--sessions">Sessions</span>
@@ -374,7 +386,7 @@ export default function Hero() {
             </p>
 
             <div className="mini-cnn-diagram" role="img" aria-label="CNN road-sign inference motif with illustrative STOP, YIELD, and LIMIT confidence bars">
-              <img src={svgMiniCnnMotif} alt="" className="mini-cnn-diagram__svg" />
+              <img src={svgMiniCnnMotif} alt="" className="mini-cnn-diagram__svg" loading="lazy" decoding="async" />
               <span className="cnn-label cnn-label--stop">STOP 0.96</span>
               <span className="cnn-label cnn-label--yield">YIELD 0.03</span>
               <span className="cnn-label cnn-label--limit">LIMIT 0.01</span>
@@ -395,16 +407,16 @@ export default function Hero() {
       {/* ─── Stage 3: Diagonal Tension (Polluted Air & AUPP SIS) ──────── */}
       <section className="stage stage--paper stage-diagonal" aria-label="Polluted Air Detector and AUPP SIS Redesign">
         <div className="stage-inner stage-diagonal__inner">
-          <img src={svgDiagonalWash} alt="" className="diagonal-wash" aria-hidden="true" />
+          <img src={svgDiagonalWash} alt="" className="diagonal-wash" aria-hidden="true" loading="lazy" decoding="async" />
 
           {/* Left: Polluted Air Detector */}
           <article className="diag-air">
             <div className="diag-air__photo">
-              <img src={imgSkyline} alt="Phnom Penh skyline at dusk over the Mekong river" />
+              <img src={imgSkyline} alt="Phnom Penh skyline at dusk over the Mekong river" width="1200" height="514" loading="lazy" decoding="async" />
             </div>
             <h2 className="diag-air__title">Polluted Air Detector</h2>
             <div className="diag-air__scatter">
-              <img src={svgScatterR2} alt="Linear regression scatter plot showing R-squared approximately minus 0.03" />
+              <img src={svgScatterR2} alt="Linear regression scatter plot showing R-squared approximately minus 0.03" width="560" height="184" loading="lazy" decoding="async" />
               <span className="diag-air__scatter-label">linear regression · R² ≈ -0.03</span>
             </div>
             <p className="diag-air__desc">
@@ -426,7 +438,7 @@ export default function Hero() {
           <article className="diag-sis">
             <div className="diag-sis__collage">
               <div className="diag-sis__photo">
-                <img src={imgUxSketch} alt="Hand-drawn wireframe sketches for the AUPP SIS redesign" />
+                <img src={imgUxSketch} alt="Hand-drawn wireframe sketches for the AUPP SIS redesign" width="1200" height="514" loading="lazy" decoding="async" />
               </div>
               <div className="sis-slip sis-slip--light">
                 <h3>Student Interviews</h3>
@@ -494,7 +506,7 @@ export default function Hero() {
             onClick={() => openLightbox(closingGallery, 0, 'University Tour')}
             aria-label="Enlarge university tour gouache illustration"
           >
-            <img src={imgUnitour} alt="Gouache illustration of a crowded university auditorium during a Digital Connect tour" />
+            <img src={imgUnitour} alt="Gouache illustration of a crowded university auditorium during a Digital Connect tour" width="1200" height="800" loading="lazy" decoding="async" />
           </button>
         </div>
       </section>

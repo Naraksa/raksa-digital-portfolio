@@ -24,9 +24,9 @@
   --font-editorial: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-tech: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Legacy Subpage Tokens (Kept intact until Phases 2+) */
-  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  /* Legacy Subpage Tokens (Aliased to primary editorial/tech fonts) */
+  --font-sans: var(--font-editorial);
+  --font-mono: var(--font-tech);
 
   --color-navy: #151A33;
   --color-navy-hover: #1E2547;

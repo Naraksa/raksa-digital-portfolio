@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import Lightbox from './Lightbox.jsx';
 
-import imgWanderlyPitch from '../assets/orbital/wanderly-pitch-gouache.png';
-import imgWanderlyCert from '../assets/orbital/wanderly-aim-cert.jpg';
-import imgWanderlyStudio from '../assets/orbital/wanderly-studio.png';
+import imgWanderlyPitch from '../assets/orbital/wanderly-pitch-gouache.webp';
+import imgWanderlyCert from '../assets/orbital/wanderly-aim-cert.webp';
+import imgWanderlyStudio from '../assets/orbital/wanderly-studio.webp';
 import imgEngitalizeLogo from '../assets/orbital/engitalize-logo.png';
-import imgEngitalizeQr from '../assets/orbital/engitalize-qr.png';
-import imgSkyline from '../assets/orbital/skyline-haze.png';
-import imgUxSketch from '../assets/orbital/ux-sketch-collage.png';
-import imgAuppClassroom from '../assets/orbital/aupp-classroom.jpg';
+import imgEngitalizeQr from '../assets/orbital/engitalize-qr.webp';
+import imgSkyline from '../assets/orbital/skyline-haze.webp';
+import imgUxSketch from '../assets/orbital/ux-sketch-collage.webp';
+import imgAuppClassroom from '../assets/orbital/aupp-classroom.webp';
 
 import svgEngitalizeOrbit from '../assets/orbital/engitalize-orbit-diagram.svg';
 import svgEdgeTopology from '../assets/orbital/edge-topology-diagram.svg';
@@ -94,7 +94,7 @@ export default function Projects() {
                 onClick={() => openLightbox(wanderlyGallery, 0, 'Wanderly × FirstWave AIM')}
                 aria-label="Enlarge Wanderly FirstWave pitch vignette"
               >
-                <img src={imgWanderlyPitch} alt="Wanderly founders pitching on stage at FirstWave AI in Motion" />
+                <img src={imgWanderlyPitch} alt="Wanderly founders pitching on stage at FirstWave AI in Motion" width="1200" height="800" decoding="async" />
               </button>
               <button
                 type="button"
@@ -102,7 +102,7 @@ export default function Projects() {
                 onClick={() => openLightbox(wanderlyGallery, 1, 'Wanderly × FirstWave AIM')}
                 aria-label="Enlarge WanderlyKH Certificate of Completion"
               >
-                <img src={imgWanderlyCert} alt="Framed WanderlyKH certificate from FirstWave AI in Motion" />
+                <img src={imgWanderlyCert} alt="Framed WanderlyKH certificate from FirstWave AI in Motion" width="676" height="1200" decoding="async" />
               </button>
               <button
                 type="button"
@@ -110,7 +110,7 @@ export default function Projects() {
                 onClick={() => openLightbox(wanderlyGallery, 2, 'Wanderly × FirstWave AIM')}
                 aria-label="Enlarge Wanderly studio shoot portrait"
               >
-                <img src={imgWanderlyStudio} alt="Behind-the-scenes Wanderly studio portrait" />
+                <img src={imgWanderlyStudio} alt="Behind-the-scenes Wanderly studio portrait" width="1200" height="900" decoding="async" />
               </button>
             </div>
           </div>
@@ -130,11 +130,11 @@ export default function Projects() {
               aria-label="Open Engitalize live web app"
             >
               <div className="works-eng-plaque__logo">
-                <img src={imgEngitalizeLogo} alt="Engitalize" />
+                <img src={imgEngitalizeLogo} alt="Engitalize" width="747" height="199" loading="lazy" decoding="async" />
               </div>
               <div className="works-eng-plaque__rule" aria-hidden="true" />
               <div className="works-eng-plaque__qr">
-                <img src={imgEngitalizeQr} alt="QR code for engitalize.vercel.app" />
+                <img src={imgEngitalizeQr} alt="QR code for engitalize.vercel.app" width="512" height="512" loading="lazy" decoding="async" />
               </div>
               <span className="works-eng-plaque__caption">SCAN · ENGITALIZE.VERCEL.APP</span>
             </a>
@@ -159,7 +159,7 @@ export default function Projects() {
               </p>
 
               <div className="works-eng-orbit" role="img" aria-label="Engitalize MVP Core orbiting Assessments, Quizzes, Flashcards, Resources, and future Tutor Marketplace">
-                <img src={svgEngitalizeOrbit} alt="" className="works-eng-orbit__svg" />
+                <img src={svgEngitalizeOrbit} alt="" className="works-eng-orbit__svg" loading="lazy" decoding="async" />
                 <span className="works-eng-core">
                   MVP
                   <br />
@@ -185,7 +185,7 @@ export default function Projects() {
               role="img"
               aria-label="Cloudflare Workers edge topology connecting Browser Client to Cloudflare Edge Worker to Tutor and Session Store"
             >
-              <img src={svgEdgeTopology} alt="" className="works-edge-diagram__svg" />
+              <img src={svgEdgeTopology} alt="" className="works-edge-diagram__svg" loading="lazy" decoding="async" />
               <span className="et-label et-label--top">ZERO SERVER OVERHEAD · GLOBAL EDGE RUNTIME</span>
               <span className="et-label et-label--browser">
                 Browser
@@ -339,7 +339,7 @@ export default function Projects() {
               role="img"
               aria-label="CNN road sign inference pipeline with input sign shapes, Conv2D, ReLU and Pool, Feature Map, Dense and Softmax layers, and illustrative STOP, YIELD, LIMIT confidence scores"
             >
-              <img src={svgCnnPipeline} alt="" className="works-cnn-diagram__svg" />
+              <img src={svgCnnPipeline} alt="" className="works-cnn-diagram__svg" loading="lazy" decoding="async" />
               <span className="cn-label cn-label--input">INPUT SIGNS</span>
               <span className="cn-label cn-label--l1">Conv2D</span>
               <span className="cn-label cn-label--l2">ReLU + Pool</span>
@@ -473,6 +473,8 @@ export default function Projects() {
                 <img
                   src={svgScatterLarge}
                   alt="Linear regression scatter plot showing R-squared approximately minus 0.03"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
               <p className="works-air__desc">
@@ -491,7 +493,7 @@ export default function Projects() {
             </div>
 
             <div className="works-air__photo">
-              <img src={imgSkyline} alt="Phnom Penh skyline at dusk over the Mekong river" />
+              <img src={imgSkyline} alt="Phnom Penh skyline at dusk over the Mekong river" width="1200" height="514" loading="lazy" decoding="async" />
             </div>
           </div>
         </section>
@@ -521,7 +523,7 @@ export default function Projects() {
                 onClick={() => openLightbox(sisGallery, 0, 'AUPP SIS Redesign')}
                 aria-label="Enlarge AUPP SIS wireframe sketches"
               >
-                <img src={imgUxSketch} alt="Hand-drawn wireframe sketches for the AUPP SIS redesign" />
+                <img src={imgUxSketch} alt="Hand-drawn wireframe sketches for the AUPP SIS redesign" width="1200" height="514" loading="lazy" decoding="async" />
               </button>
 
               <button
@@ -530,7 +532,7 @@ export default function Projects() {
                 onClick={() => openLightbox(sisGallery, 1, 'AUPP SIS Redesign')}
                 aria-label="Enlarge AUPP classroom context photo"
               >
-                <img src={imgAuppClassroom} alt="AUPP students working on laptops in natural window light" />
+                <img src={imgAuppClassroom} alt="AUPP students working on laptops in natural window light" width="1200" height="900" loading="lazy" decoding="async" />
               </button>
 
               <blockquote className="works-sis-slip works-sis-slip--light">
