@@ -42,6 +42,70 @@ function ScrollToTop() {
   return null;
 }
 
+const SITE_ORIGIN = 'https://raksa-digital-portfolio.vercel.app';
+
+const ROUTE_META = {
+  '/': {
+    title: 'Veasna Naraksa (Raksa) — Software Developer & Portfolio',
+    description:
+      'Curious by nature. Building by intention. Portfolio of Veasna Naraksa (Raksa) — fourth-year B.S. Software Development student at AUPP and third-year B.A. in English student at IFL, RUPP. Creator of Wanderly, Engitalize, eTutorio, and Traffic Sign Classifier.'
+  },
+  '/projects': {
+    title: 'Works — Veasna Naraksa',
+    description:
+      'Selected projects by Veasna Naraksa including Wanderly, Engitalize, eTutorio, Traffic Sign Classifier, Polluted Air Detector, and the AUPP Student Information System redesign.'
+  },
+  '/about': {
+    title: 'About — Veasna Naraksa',
+    description:
+      'Dual-degree undergraduate studying B.S. Software Development at AUPP (AMT scholar) and B.A. in English at IFL, RUPP — background, honors, and certifications.'
+  },
+  '/community': {
+    title: 'Community — Veasna Naraksa',
+    description:
+      'Community leadership and youth development work by Veasna Naraksa across Digital Community of Cambodia (DCC), Bamnang, SEALNet Project Petal Philippines, and university workshops.'
+  },
+  '/resume': {
+    title: 'CV & Resume — Veasna Naraksa',
+    description:
+      'Technical experience, dual-degree education, certifications, and downloadable PDF CV for Veasna Naraksa.'
+  },
+  '/contact': {
+    title: 'Contact — Veasna Naraksa',
+    description:
+      'Get in touch with Veasna Naraksa in Phnom Penh, Cambodia via email, Telegram (@VNR_RAKSA), GitHub, or LinkedIn.'
+  }
+};
+
+const NOT_FOUND_META = {
+  title: 'Page Not Found — Veasna Naraksa',
+  description: "The requested page could not be found on Veasna Naraksa's portfolio."
+};
+
+function setMetaAttr(selector, attr, value) {
+  const el = document.querySelector(selector);
+  if (el) el.setAttribute(attr, value);
+}
+
+function RouteMeta() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    const normalizedPath = pathname === '/' ? '/' : pathname.replace(/\/+$/, '');
+    const meta = ROUTE_META[normalizedPath] || NOT_FOUND_META;
+    const canonicalUrl = `${SITE_ORIGIN}${normalizedPath}`;
+
+    document.title = meta.title;
+    setMetaAttr('meta[name="description"]', 'content', meta.description);
+    setMetaAttr('link[rel="canonical"]', 'href', canonicalUrl);
+    setMetaAttr('meta[property="og:title"]', 'content', meta.title);
+    setMetaAttr('meta[property="og:description"]', 'content', meta.description);
+    setMetaAttr('meta[property="og:url"]', 'content', canonicalUrl);
+    setMetaAttr('meta[name="twitter:title"]', 'content', meta.title);
+    setMetaAttr('meta[name="twitter:description"]', 'content', meta.description);
+  }, [pathname]);
+  return null;
+}
+
 function Navbar() {
   const { pathname } = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -121,6 +185,7 @@ function AppRoutes() {
   return (
     <Suspense fallback={<RouteFallback />}>
       <ScrollToTop />
+      <RouteMeta />
       <Routes location={location}>
         <Route
           path="/"
